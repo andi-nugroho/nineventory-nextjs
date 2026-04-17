@@ -1,13 +1,80 @@
-// This is your Prisma schema file,
-// learn more about it in the docs: https://pris.ly/d/prisma-schema
-
-// Get a free hosted Postgres database in seconds: `npx create-db`
-
 generator client {
-  provider = "prisma-client"
-  output   = "../src/generated/prisma"
+  provider = "prisma-client-js"
 }
 
 datasource db {
-  provider = "postgresql"
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+enum Role {
+  ADMIN
+  USER
+}
+
+enum LoanStatus {
+  PENDING
+  APPROVED
+  RETURNED
+  REJECTED
+}
+
+model User {
+  id        String    @id @default(cuid())
+  name      String
+  email     String    @unique
+  password  String
+  role      Role      @default(USER)
+  createdAt DateTime  @default(now())
+  loans     Loan[]
+  employee  Employee?
+}
+
+model Employee {
+  id             String   @id @default(cuid())
+  fullName       String
+  position       String?
+  department     String?
+  email          String?
+  phone          String?
+  userId         String?  @unique
+  user           User?    @relation(fields: [userId], references: [id])
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+}
+
+model Inventory {
+  id                String       @id @default(cuid())
+  name              String
+  category          String
+  stock             Int          @default(0)
+  description       String?
+  image             String?
+  lowStockThreshold Int          @default(5)
+  createdAt         DateTime     @default(now())
+  updatedAt         DateTime     @updatedAt
+  loanDetails       LoanDetail[]
+}
+
+model Loan {
+  id          String       @id @default(cuid())
+  userId      String
+  user        User         @relation(fields: [userId], references: [id])
+  status      LoanStatus   @default(PENDING)
+  notes       String?
+  adminNotes  String?
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+  loanDetails LoanDetail[]
+}
+
+model LoanDetail {
+  id               String    @id @default(cuid())
+  loanId           String
+  loan             Loan      @relation(fields: [loanId], references: [id], onDelete: Cascade)
+  inventoryId      String
+  inventory        Inventory @relation(fields: [inventoryId], references: [id])
+  quantity         Int
+  returnedQuantity Int       @default(0)
 }
