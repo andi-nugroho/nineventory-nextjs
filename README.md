@@ -2,7 +2,7 @@
 
 **NINEVENTORY** is a modern, comprehensive inventory management system migrated from PHP to **Next.js 15 & PostgreSQL**. It is designed to streamline asset tracking, manage equipment loan requests, and facilitate administrative workflows with a premium, resource-injection aesthetic.
 
-![NINEVENTORY Preview](og-image.png)
+![NINEVENTORY Preview](public/assets/images/og-image.png)
 
 ## 🚀 Key Features
 

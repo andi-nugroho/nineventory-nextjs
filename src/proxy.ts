@@ -6,9 +6,20 @@ export const proxy = auth((req) => {
 
   const isApiAuthRoute = nextUrl.pathname.startsWith("/api/auth");
   const isAuthRoute = ["/login", "/register"].includes(nextUrl.pathname);
-  const isProtectedRoute = !isAuthRoute && nextUrl.pathname !== "/" && !nextUrl.pathname.startsWith("/api");
+  const isPublicAsset = nextUrl.pathname.startsWith("/assets") || 
+                        nextUrl.pathname.startsWith("/favicon") ||
+                        nextUrl.pathname.startsWith("/logo") ||
+                        nextUrl.pathname.endsWith(".svg") ||
+                        nextUrl.pathname.endsWith(".png") ||
+                        nextUrl.pathname.endsWith(".jpg") ||
+                        nextUrl.pathname.endsWith(".webm");
 
-  if (isApiAuthRoute) return;
+  const isProtectedRoute = !isAuthRoute && 
+                          nextUrl.pathname !== "/" && 
+                          !nextUrl.pathname.startsWith("/api") &&
+                          !isPublicAsset;
+
+  if (isApiAuthRoute || isPublicAsset) return;
 
   if (isAuthRoute) {
     if (isLoggedIn) {
@@ -27,5 +38,5 @@ export const proxy = auth((req) => {
 export default proxy;
 
 export const config = {
-  matcher: ["/((?!_next/static|_next/image|favicon.ico).*)"],
+  matcher: ["/((?!api|_next/static|_next/image|assets|uploads|favicon.ico|logo.svg).*)"],
 };
