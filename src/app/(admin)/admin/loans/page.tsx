@@ -17,6 +17,7 @@ import {
   TableRow 
 } from "@/components/ui/table";
 import { cn } from "@/lib/utils";
+import { ApprovalButtons } from "@/components/admin/ApprovalButtons";
 
 export default async function AdminLoansPage() {
   const loans = await prisma.loan.findMany({
@@ -89,12 +90,7 @@ export default async function AdminLoansPage() {
                 </div>
 
                 <div className="mt-8 flex gap-3">
-                   <Button className="flex-1 bg-green-600 hover:bg-green-700 text-white rounded-xl font-black uppercase tracking-widest text-[10px] h-12 shadow-lg shadow-green-500/20 gap-2">
-                      <Check className="w-4 h-4" /> Approve
-                   </Button>
-                   <Button variant="ghost" className="bg-red-50 hover:bg-red-100 text-red-600 rounded-xl font-black uppercase tracking-widest text-[10px] h-12 gap-2">
-                      <X className="w-4 h-4" /> Reject
-                   </Button>
+                   <ApprovalButtons loanId={loan.id} />
                 </div>
               </div>
             ))}

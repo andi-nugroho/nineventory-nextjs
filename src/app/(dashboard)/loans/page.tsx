@@ -21,6 +21,7 @@ import {
   TableRow 
 } from "@/components/ui/table";
 import { cn } from "@/lib/utils";
+import { ReturnButton } from "@/components/loans/ReturnButton";
 
 export default async function LoansPage() {
   const session = await auth();
@@ -115,19 +116,19 @@ export default async function LoansPage() {
                         </Badge>
                     </TableCell>
                     <TableCell className="px-8 py-6 text-right">
-                        <div className="flex justify-end gap-2">
-                            <Button variant="ghost" size="icon" className="rounded-xl hover:bg-orange-50 text-gray-400 hover:text-orange-600 transition-all">
-                                <Eye className="w-4 h-4" />
-                            </Button>
                             {loan.status === "APPROVED" && (
-                              <Link href={`/loans/${loan.id}/print`} target="_blank">
-                                <Button variant="ghost" size="icon" className="rounded-xl hover:bg-gray-100 text-gray-400 hover:text-gray-900 transition-all">
-                                    <Printer className="w-4 h-4" />
-                                </Button>
-                              </Link>
+                              <div className="flex gap-2">
+                                <ReturnButton loanId={loan.id} />
+                                <Link href={`/loans/${loan.id}/print`} target="_blank">
+                                    <Button variant="ghost" size="icon" className="rounded-xl hover:bg-gray-100 text-gray-400 hover:text-gray-900 transition-all">
+                                        <Printer className="w-4 h-4" />
+                                    </Button>
+                                </Link>
+                              </div>
                             )}
                         </div>
                     </TableCell>
+
                   </TableRow>
                 ))}
               </TableBody>

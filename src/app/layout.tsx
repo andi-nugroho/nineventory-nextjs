@@ -1,5 +1,6 @@
 import { Inter, Outfit, DM_Sans } from "next/font/google";
 import "./globals.css";
+import { SessionProvider } from "@/components/providers/SessionProvider";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
 const outfit = Outfit({ subsets: ["latin"], variable: "--font-outfit" });
@@ -21,10 +22,13 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="id">
-      <body className={`${inter.variable} ${outfit.variable} ${dmSans.variable} font-sans antialiased bg-gray-50 dark:bg-gray-900`}>
-          {children}
+    <html lang="id" suppressHydrationWarning>
+      <body className={`${inter.variable} ${outfit.variable} ${dmSans.variable} font-sans antialiased bg-gray-50 dark:bg-gray-950 transition-colors duration-300`}>
+          <SessionProvider>
+            {children}
+          </SessionProvider>
       </body>
     </html>
   );
 }
+
