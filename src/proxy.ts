@@ -1,20 +1,31 @@
 import { auth } from "@/auth";
-import { NextResponse } from "next/server";
 
 export const proxy = auth((req) => {
+  const { nextUrl } = req;
   const isLoggedIn = !!req.auth;
-  const isAdmin = req.auth?.user?.role === "ADMIN";
-  const { pathname } = req.nextUrl;
 
-  if (!isLoggedIn && (pathname.startsWith("/dashboard") || pathname.startsWith("/admin"))) {
-    return NextResponse.redirect(new URL("/login", req.url));
+  const isApiAuthRoute = nextUrl.pathname.startsWith("/api/auth");
+  const isAuthRoute = ["/login", "/register"].includes(nextUrl.pathname);
+  const isProtectedRoute = !isAuthRoute && nextUrl.pathname !== "/" && !nextUrl.pathname.startsWith("/api");
+
+  if (isApiAuthRoute) return;
+
+  if (isAuthRoute) {
+    if (isLoggedIn) {
+      return Response.redirect(new URL("/dashboard", nextUrl));
+    }
+    return;
   }
-  if (isLoggedIn && pathname.startsWith("/admin") && !isAdmin) {
-    return NextResponse.redirect(new URL("/dashboard", req.url));
+
+  if (isProtectedRoute && !isLoggedIn) {
+    return Response.redirect(new URL("/login", nextUrl));
   }
-  return NextResponse.next();
+
+  return;
 });
 
+export default proxy;
+
 export const config = {
-  matcher: ["/dashboard/:path*", "/admin/:path*"],
+  matcher: ["/((?!_next/static|_next/image|favicon.ico).*)"],
 };

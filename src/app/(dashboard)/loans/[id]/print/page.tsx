@@ -1,13 +1,21 @@
 import { prisma } from "@/lib/prisma";
 import { auth } from "@/auth";
 import { notFound, redirect } from "next/navigation";
-import { format } from "date-fns";
 import { PrinterButton } from "./PrinterButton";
 
 interface PrintLoanPageProps {
   params: {
     id: string;
   };
+}
+
+// Simple native date formatter
+function formatDate(date: Date) {
+  return new Intl.DateTimeFormat('id-ID', {
+    day: '2-digit',
+    month: 'long',
+    year: 'numeric'
+  }).format(date);
 }
 
 export default async function PrintLoanPage({ params }: PrintLoanPageProps) {
@@ -53,7 +61,7 @@ export default async function PrintLoanPage({ params }: PrintLoanPageProps) {
         
         {/* Header */}
         <div className="flex items-center gap-6 border-b-2 border-gray-800 pb-6 mb-8">
-          <img src="/favicon.svg" alt="NINEVENTORY Logo" className="w-16 h-16 object-contain" />
+          <img src="/logo.svg" alt="NINEVENTORY Logo" className="w-16 h-16 object-contain" />
           <div>
             <h1 className="text-2xl font-bold uppercase tracking-wider">NINEVENTORY OFFICE</h1>
             <p className="text-sm">Jl. Teknologi No. 9, Jakarta Selatan</p>
@@ -61,7 +69,7 @@ export default async function PrintLoanPage({ params }: PrintLoanPageProps) {
           </div>
           <div className="ml-auto text-right">
             <h2 className="text-xl font-bold uppercase">Bukti Peminjaman</h2>
-            <p className="text-sm font-mono tracking-tighter uppercase font-bold">REQ-{loan.id.slice(0, 8)}</p>
+            <p className="text-sm font-mono tracking-tighter uppercase font-bold">{loan.kodePeminjaman || `REQ-${loan.id.slice(0, 8)}`}</p>
           </div>
         </div>
 
@@ -71,11 +79,14 @@ export default async function PrintLoanPage({ params }: PrintLoanPageProps) {
             <h3 className="font-bold border-b border-gray-300 mb-2 pb-1 uppercase text-xs text-gray-500">Peminjam</h3>
             <p className="font-bold text-lg">{loan.user.name}</p>
             <p>{loan.user.email}</p>
+            {loan.user.username && <p className="text-xs text-gray-400 italic">@{loan.user.username}</p>}
           </div>
           <div className="text-right">
             <h3 className="font-bold border-b border-gray-300 mb-2 pb-1 uppercase text-xs text-gray-500">Detail Waktu</h3>
-            <p>Tanggal Pinjam: <span className="font-semibold">{format(loan.createdAt, "dd MMMM yyyy")}</span></p>
-            <p>Rencana Kembali: <span className="font-semibold">{format(loan.updatedAt, "dd MMMM yyyy")}</span></p>
+            <p>Tanggal Pinjam: <span className="font-semibold">{formatDate(loan.tanggalPinjam || loan.createdAt)}</span></p>
+            {loan.tanggalKembaliRencana && (
+              <p>Rencana Kembali: <span className="font-semibold">{formatDate(loan.tanggalKembaliRencana)}</span></p>
+            )}
             <p className="mt-2 text-[11px]">Status: <span className="uppercase font-bold border px-1 border-gray-800">{loan.status}</span></p>
           </div>
         </div>
@@ -101,7 +112,7 @@ export default async function PrintLoanPage({ params }: PrintLoanPageProps) {
                     <span className="text-[11px] text-gray-500">{item.inventory.category}</span>
                   </td>
                   <td className="border-r border-gray-800 px-3 py-2 text-center">{item.quantity}</td>
-                  <td className="px-3 py-2 text-gray-500 italic">Baik</td>
+                  <td className="px-3 py-2 text-gray-500 italic uppercase text-[11px]">{item.inventory.kondisi.replace('_', ' ')}</td>
                 </tr>
               ))}
             </tbody>

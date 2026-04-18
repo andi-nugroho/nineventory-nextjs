@@ -13,6 +13,17 @@ export async function POST(
 
   const { id } = await params;
 
+  // Optional: admin can set expected return date
+  let tanggalKembaliRencana: Date | null = null;
+  try {
+    const body = await req.json();
+    if (body.tanggalKembaliRencana) {
+      tanggalKembaliRencana = new Date(body.tanggalKembaliRencana);
+    }
+  } catch {
+    // No body is fine
+  }
+
   try {
     const loan = await prisma.$transaction(async (tx) => {
       const existingLoan = await tx.loan.findUnique({
@@ -25,7 +36,7 @@ export async function POST(
         throw new Error("Loan is not in PENDING state");
       }
 
-      // Check stock
+      // Check stock availability
       for (const item of existingLoan.loanDetails) {
         const inv = await tx.inventory.findUnique({
           where: { id: item.inventoryId },
@@ -35,7 +46,7 @@ export async function POST(
         }
       }
 
-      // Decrement stock
+      // Decrement stok_tersedia (available stock)
       for (const item of existingLoan.loanDetails) {
         await tx.inventory.update({
           where: { id: item.inventoryId },
@@ -43,10 +54,13 @@ export async function POST(
         });
       }
 
-      // Update status
+      // Update loan status + set expected return date if provided
       return tx.loan.update({
         where: { id },
-        data: { status: "APPROVED" },
+        data: {
+          status: "APPROVED",
+          tanggalKembaliRencana,
+        },
       });
     });
 

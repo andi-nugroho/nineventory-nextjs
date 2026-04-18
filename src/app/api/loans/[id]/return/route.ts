@@ -7,8 +7,8 @@ export async function POST(
   { params }: { params: Promise<{ id: string }> }
 ) {
   const session = await auth();
-  if (session?.user?.role !== "ADMIN") {
-    return new NextResponse("Unauthorized", { status: 403 });
+  if (!session?.user?.id) {
+    return new NextResponse("Unauthorized", { status: 401 });
   }
 
   const { id } = await params;
@@ -25,7 +25,12 @@ export async function POST(
         throw new Error("Only APPROVED loans can be returned");
       }
 
-      // Restore stock
+      // Authorization: admin can return any, user can only return their own
+      if (session.user.role !== "ADMIN" && existingLoan.userId !== session.user.id) {
+        throw new Error("Forbidden");
+      }
+
+      // Restore stock (stok_tersedia)
       for (const item of existingLoan.loanDetails) {
         await tx.inventory.update({
           where: { id: item.inventoryId },
@@ -33,17 +38,21 @@ export async function POST(
         });
       }
 
-      // Restore returned quantity explicitly to match what was taken out on return. (If partial return handled)
+      // Mark returned quantity on each detail
       for (const item of existingLoan.loanDetails) {
         await tx.loanDetail.update({
-            where: { id: item.id },
-            data: { returnedQuantity: item.quantity }
-        })
+          where: { id: item.id },
+          data: { returnedQuantity: item.quantity },
+        });
       }
 
+      // Update loan: set status + actual return date (tanggal_kembali)
       return tx.loan.update({
         where: { id },
-        data: { status: "RETURNED" },
+        data: {
+          status: "RETURNED",
+          tanggalKembali: new Date(),
+        },
       });
     });
 

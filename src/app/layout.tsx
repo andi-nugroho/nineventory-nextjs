@@ -1,9 +1,7 @@
-import { Inter, Outfit, DM_Sans } from "next/font/google";
+import { DM_Sans } from "next/font/google";
 import "./globals.css";
 import { SessionProvider } from "@/components/providers/SessionProvider";
 
-const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
-const outfit = Outfit({ subsets: ["latin"], variable: "--font-outfit" });
 const dmSans = DM_Sans({ subsets: ["latin"], variable: "--font-sans" });
 
 export const metadata = {
@@ -23,7 +21,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="id" suppressHydrationWarning>
-      <body className={`${inter.variable} ${outfit.variable} ${dmSans.variable} font-sans antialiased bg-gray-50 dark:bg-gray-950 transition-colors duration-300`}>
+      <body className={`${dmSans.variable} font-sans antialiased bg-white dark:bg-neutral-950 text-slate-900 dark:text-neutral-50 transition-colors duration-300`}>
           <SessionProvider>
             {children}
           </SessionProvider>

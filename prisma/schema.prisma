@@ -8,6 +8,89 @@ datasource db {
   directUrl = env("DIRECT_URL")
 }
 
+model User {
+  id        String    @id @default(cuid())
+  username  String    @unique
+  name      String
+  email     String    @unique
+  password  String
+  role      Role      @default(USER)
+  createdAt DateTime  @default(now()) @map("created_at")
+  employee  Employee?
+  loans     Loan[]
+
+  @@map("users")
+}
+
+model Employee {
+  id         String   @id @default(cuid())
+  userId     String?  @unique @map("user_id")
+  fullName   String   @map("nama_karyawan")
+  position   String?  @map("jabatan")
+  department String?  @map("departemen")
+  email      String?
+  phone      String?  @map("telepon")
+  createdAt  DateTime @default(now()) @map("created_at")
+  updatedAt  DateTime @updatedAt @map("updated_at")
+  user       User?    @relation(fields: [userId], references: [id])
+  loans      Loan[]
+
+  @@map("employees")
+}
+
+model Inventory {
+  id                String       @id @default(cuid())
+  name              String       @map("nama_barang")
+  category          String       @map("kategori")
+  stockTotal        Int          @default(0) @map("stok_total")
+  stock             Int          @default(0) @map("stok_tersedia")
+  kondisi           Kondisi      @default(BAIK)
+  location          String       @default("") @map("lokasi")
+  description       String?      @map("deskripsi")
+  image             String?
+  lowStockThreshold Int          @default(5) @map("low_stock_threshold")
+  createdAt         DateTime     @default(now()) @map("created_at")
+  updatedAt         DateTime     @updatedAt @map("updated_at")
+  loanDetails       LoanDetail[]
+
+  @@map("inventaris")
+}
+
+model Loan {
+  id                    String       @id @default(cuid())
+  kodePeminjaman        String?      @unique @map("kode_peminjaman")
+  userId                String       @map("user_id")
+  employeeId            String?      @map("employee_id")
+  tanggalPinjam         DateTime     @default(now()) @map("tanggal_pinjam")
+  tanggalKembaliRencana DateTime?    @map("tanggal_kembali_rencana")
+  tanggalKembali        DateTime?    @map("tanggal_kembali")
+  status                LoanStatus   @default(PENDING)
+  notes                 String?      @map("keterangan")
+  adminNotes            String?      @map("alasan_reject")
+  createdAt             DateTime     @default(now()) @map("created_at")
+  updatedAt             DateTime     @updatedAt @map("updated_at")
+  employee              Employee?    @relation(fields: [employeeId], references: [id])
+  user                  User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  loanDetails           LoanDetail[]
+
+  @@map("peminjaman")
+}
+
+model LoanDetail {
+  id               String    @id @default(cuid())
+  loanId           String    @map("peminjaman_id")
+  inventoryId      String    @map("inventaris_id")
+  quantity         Int       @map("jumlah")
+  returnedQuantity Int       @default(0) @map("returned_quantity")
+  detailNotes      String?   @map("catatan")
+  createdAt        DateTime  @default(now()) @map("created_at")
+  updatedAt        DateTime  @updatedAt @map("updated_at")
+  inventory        Inventory @relation(fields: [inventoryId], references: [id], onDelete: Cascade)
+  loan             Loan      @relation(fields: [loanId], references: [id], onDelete: Cascade)
+
+  @@map("peminjaman_detail")
+}
+
 enum Role {
   ADMIN
   USER
@@ -20,61 +103,8 @@ enum LoanStatus {
   REJECTED
 }
 
-model User {
-  id        String    @id @default(cuid())
-  name      String
-  email     String    @unique
-  password  String
-  role      Role      @default(USER)
-  createdAt DateTime  @default(now())
-  loans     Loan[]
-  employee  Employee?
-}
-
-model Employee {
-  id             String   @id @default(cuid())
-  fullName       String
-  position       String?
-  department     String?
-  email          String?
-  phone          String?
-  userId         String?  @unique
-  user           User?    @relation(fields: [userId], references: [id])
-  createdAt      DateTime @default(now())
-  updatedAt      DateTime @updatedAt
-}
-
-model Inventory {
-  id                String       @id @default(cuid())
-  name              String
-  category          String
-  stock             Int          @default(0)
-  description       String?
-  image             String?
-  lowStockThreshold Int          @default(5)
-  createdAt         DateTime     @default(now())
-  updatedAt         DateTime     @updatedAt
-  loanDetails       LoanDetail[]
-}
-
-model Loan {
-  id          String       @id @default(cuid())
-  userId      String
-  user        User         @relation(fields: [userId], references: [id])
-  status      LoanStatus   @default(PENDING)
-  notes       String?
-  adminNotes  String?
-  createdAt   DateTime     @default(now())
-  updatedAt   DateTime     @updatedAt
-  loanDetails LoanDetail[]
-}
-
-model LoanDetail {
-  id               String    @id @default(cuid())
-  loanId           String
-  loan             Loan      @relation(fields: [loanId], references: [id], onDelete: Cascade)
-  inventoryId      String
-  inventory        Inventory @relation(fields: [inventoryId], references: [id])
-  quantity         Int
-  returnedQuantity Int       @default(0)
+enum Kondisi {
+  BAIK
+  RUSAK_RINGAN
+  RUSAK_BERAT
 }

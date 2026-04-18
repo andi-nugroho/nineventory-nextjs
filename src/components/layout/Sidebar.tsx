@@ -89,10 +89,12 @@ export function Sidebar({ role }: { role: string }) {
                   </button>
                 </div>
                 <nav className="flex-1 space-y-1">
-                  {links.map((link, i) => (
-                    link.divider ? (
-                      <div key={`div-${i}`} className="h-px bg-neutral-200 dark:bg-neutral-700 my-1 mx-2" />
-                    ) : (
+                  {links.map((link, i) => {
+                    if (link.divider) {
+                        return <div key={`div-${i}`} className="h-px bg-neutral-200 dark:bg-neutral-700 my-1 mx-2" />;
+                    }
+                    const Icon = link.icon as any;
+                    return (
                       <Link
                         key={link.href}
                         href={link.href!}
@@ -102,15 +104,15 @@ export function Sidebar({ role }: { role: string }) {
                           pathname === link.href ? "bg-neutral-100 dark:bg-neutral-800" : "hover:bg-neutral-100 dark:hover:bg-neutral-800"
                         )}
                       >
-                        <link.icon className="w-5 h-5 text-neutral-700 dark:text-neutral-200" />
+                        <Icon className="w-5 h-5 text-neutral-700 dark:text-neutral-200" />
                         <span className="text-neutral-700 dark:text-neutral-200 text-sm font-medium">{link.label}</span>
                       </Link>
                     )
-                  ))}
+                  })}
                 </nav>
                 <div className="mt-auto pt-3 border-t border-neutral-200 dark:border-neutral-700">
                   <button 
-                    onClick={() => signOut()}
+                    onClick={() => signOut({ callbackUrl: "/" })}
                     className="flex w-full items-center gap-3 p-2 rounded-lg hover:bg-red-50 dark:hover:bg-red-900/20 text-red-600 transition-colors"
                   >
                     <LogOut className="w-5 h-5" />
@@ -125,7 +127,7 @@ export function Sidebar({ role }: { role: string }) {
 
       {/* Desktop Sidebar */}
       <aside 
-        className="hidden md:flex flex-col bg-neutral-100 dark:bg-neutral-800 border-r border-neutral-200 dark:border-neutral-700 h-full flex-shrink-0 transition-all duration-300 ease-in-out relative z-40 overflow-hidden"
+        className="hidden md:flex flex-col bg-neutral-100 dark:bg-neutral-900 border-r border-neutral-200 dark:border-neutral-800 h-screen sticky top-0 flex-shrink-0 transition-all duration-300 ease-in-out relative z-40 overflow-hidden"
         style={{ width: isOpen ? 280 : 68 }}
         onMouseEnter={() => setIsOpen(true)}
         onMouseLeave={() => setIsOpen(false)}
@@ -148,10 +150,12 @@ export function Sidebar({ role }: { role: string }) {
           </div>
 
           <nav className="flex-1 flex flex-col gap-1 overflow-hidden">
-            {links.map((link, i) => (
-              link.divider ? (
-                <div key={`div-d-${i}`} className="h-px bg-neutral-200 dark:bg-neutral-700 my-2 mx-1" />
-              ) : (
+            {links.map((link, i) => {
+              if (link.divider) {
+                return <div key={`div-d-${i}`} className="h-px bg-neutral-200 dark:bg-neutral-700 my-2 mx-1" />;
+              }
+              const Icon = link.icon as any;
+              return (
                 <Link
                   key={link.href}
                   href={link.href!}
@@ -160,7 +164,7 @@ export function Sidebar({ role }: { role: string }) {
                     pathname === link.href ? "bg-neutral-200 dark:bg-neutral-700" : "hover:bg-neutral-200 dark:hover:bg-neutral-700/50"
                   )}
                 >
-                  <link.icon className="text-neutral-700 dark:text-neutral-200 h-5 w-5 flex-shrink-0" />
+                  <Icon className="text-neutral-700 dark:text-neutral-200 h-5 w-5 flex-shrink-0" />
                   <motion.span 
                     animate={{ opacity: isOpen ? 1 : 0 }}
                     className="text-neutral-700 dark:text-neutral-200 text-sm font-medium group-hover/sidebar:translate-x-1 transition duration-150"
@@ -169,7 +173,7 @@ export function Sidebar({ role }: { role: string }) {
                   </motion.span>
                 </Link>
               )
-            ))}
+            })}
           </nav>
         </div>
       </aside>

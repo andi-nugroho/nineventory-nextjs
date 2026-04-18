@@ -116,7 +116,9 @@ export default async function InventoryPage({
                        <p className="text-[10px] font-black uppercase tracking-widest text-gray-400">Inventory Status</p>
                        <div className="flex items-center gap-1.5">
                           <span className="font-black text-gray-900 dark:text-white">{item.stock}</span>
-                          <span className="text-gray-300 font-bold text-xs uppercase tracking-tighter">Units Total</span>
+                          <span className="text-gray-300 font-bold text-xs">/</span>
+                          <span className="text-gray-400 font-bold text-xs">{item.stockTotal}</span>
+                          <span className="text-gray-300 font-bold text-[10px] uppercase tracking-tighter">Units</span>
                        </div>
                     </div>
 

@@ -6,7 +6,10 @@ import { z } from "zod";
 const inventorySchema = z.object({
   name: z.string().min(1),
   category: z.string().min(1),
+  stockTotal: z.number().int().min(0),
   stock: z.number().int().min(0),
+  kondisi: z.enum(["BAIK", "RUSAK_RINGAN", "RUSAK_BERAT"]).default("BAIK"),
+  location: z.string().min(1),
   description: z.string().optional(),
   image: z.string().optional(),
   lowStockThreshold: z.number().int().min(0).default(5),

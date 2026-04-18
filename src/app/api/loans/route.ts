@@ -13,6 +13,14 @@ const createLoanSchema = z.object({
   notes: z.string().optional(),
 });
 
+// Generate loan code: PJM-YYYYMMDD-NNN
+function generateKodePeminjaman(): string {
+  const now = new Date();
+  const dateStr = now.toISOString().slice(0, 10).replace(/-/g, "");
+  const rand = String(Math.floor(Math.random() * 999) + 1).padStart(3, "0");
+  return `PJM-${dateStr}-${rand}`;
+}
+
 export async function GET() {
   const session = await auth();
   if (!session?.user?.id) {
@@ -54,12 +62,20 @@ export async function POST(req: Request) {
       }
     }
 
-    // 2. Create the loan with its details nested via Prisma transaction.
-    // Notice: Stock is NOT deducted yet. It's deducted later on APPROVE per RULES.
+    // 2. Check if user has linked employee
+    const employee = await prisma.employee.findUnique({
+      where: { userId: session.user.id },
+    });
+
+    // 3. Create the loan with its details nested via Prisma transaction.
+    // Stock is NOT deducted yet — it's deducted later on APPROVE per PHP business rules.
     const loan = await prisma.$transaction(async (tx) => {
       return tx.loan.create({
         data: {
+          kodePeminjaman: generateKodePeminjaman(),
           userId: session.user.id,
+          employeeId: employee?.id || null,
+          tanggalPinjam: new Date(),
           notes: data.notes,
           status: "PENDING",
           loanDetails: {

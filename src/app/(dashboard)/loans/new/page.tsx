@@ -18,7 +18,11 @@ export default async function NewLoanPage() {
         <p className="text-gray-500 dark:text-gray-400 font-medium">Synchronizing with central database for asset deployment.</p>
       </div>
 
-      <LoanRequestForm initialItems={inventory} />
+      <LoanRequestForm initialItems={inventory.map(item => ({
+        ...item,
+        image: item.image || undefined,
+        description: item.description || undefined
+      }))} />
     </div>
   );
 }

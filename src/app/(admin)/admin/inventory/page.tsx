@@ -1,11 +1,21 @@
 import { prisma } from "@/lib/prisma";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
-import { Plus, Edit, Trash2, Box, CheckCircle } from "lucide-react";
+import { Plus, Edit, Trash2, Box, MapPin } from "lucide-react";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Badge } from "@/components/ui/badge";
 import Image from "next/image";
 import { cn } from "@/lib/utils";
+
+// Map kondisi enum to display labels
+function getKondisiLabel(kondisi: string) {
+  switch (kondisi) {
+    case "BAIK": return { label: "Baik", color: "bg-green-100 text-green-700" };
+    case "RUSAK_RINGAN": return { label: "Rusak Ringan", color: "bg-yellow-100 text-yellow-700" };
+    case "RUSAK_BERAT": return { label: "Rusak Berat", color: "bg-red-100 text-red-700" };
+    default: return { label: kondisi, color: "bg-gray-100 text-gray-700" };
+  }
+}
 
 export default async function AdminInventoryPage() {
   const items = await prisma.inventory.findMany({
@@ -16,8 +26,8 @@ export default async function AdminInventoryPage() {
     <div className="space-y-6 max-w-7xl mx-auto">
       <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
         <div className="space-y-1">
-          <h1 className="text-3xl font-black font-heading tracking-tight italic text-gray-900">Manage Inventory</h1>
-          <p className="text-gray-500 font-medium">Add, update, or remove assets from the database.</p>
+          <h1 className="text-3xl font-black font-heading tracking-tight italic text-gray-900 dark:text-white">Manage Inventory</h1>
+          <p className="text-gray-500 dark:text-gray-400 font-medium">Add, update, or remove assets from the database.</p>
         </div>
         <Link href="/admin/inventory/new">
           <Button className="bg-[#FF6626] hover:bg-[#E55B22] text-white rounded-xl px-6 py-6 font-bold shadow-xl shadow-orange-500/20 transition-all hover:scale-105 active:scale-95 gap-2 uppercase tracking-widest text-xs">
@@ -39,14 +49,15 @@ export default async function AdminInventoryPage() {
                  <TableHead className="px-6 py-4 font-black uppercase tracking-[0.15em] text-[10px] text-gray-400">Item Name</TableHead>
                  <TableHead className="px-6 py-4 font-black uppercase tracking-[0.15em] text-[10px] text-gray-400">Category</TableHead>
                  <TableHead className="px-6 py-4 font-black uppercase tracking-[0.15em] text-[10px] text-gray-400">Stock (Avail/Total)</TableHead>
-                 <TableHead className="px-6 py-4 font-black uppercase tracking-[0.15em] text-[10px] text-gray-400">Condition</TableHead>
+                 <TableHead className="px-6 py-4 font-black uppercase tracking-[0.15em] text-[10px] text-gray-400">Kondisi</TableHead>
+                 <TableHead className="px-6 py-4 font-black uppercase tracking-[0.15em] text-[10px] text-gray-400">Lokasi</TableHead>
                  <TableHead className="px-6 py-4 font-black uppercase tracking-[0.15em] text-[10px] text-gray-400 text-right">Actions</TableHead>
                </TableRow>
             </TableHeader>
             <TableBody className="divide-y divide-gray-50">
               {items.length === 0 ? (
                  <TableRow>
-                   <TableCell colSpan={6} className="text-center py-20">
+                   <TableCell colSpan={7} className="text-center py-20">
                       <div className="flex flex-col items-center gap-2 opacity-20">
                          <Box className="w-16 h-16" />
                          <p className="font-black uppercase tracking-widest">Inventory is Empty</p>
@@ -54,6 +65,7 @@ export default async function AdminInventoryPage() {
                    </TableCell>
                  </TableRow>
               ) : items.map((item) => {
+                const kondisiInfo = getKondisiLabel(item.kondisi);
                 return (
                   <TableRow key={item.id} className="hover:bg-gray-50 dark:hover:bg-gray-750 transition-colors border-none group">
                     <TableCell className="px-6 py-5">
@@ -81,18 +93,22 @@ export default async function AdminInventoryPage() {
                             item.stock > item.lowStockThreshold ? "text-green-600" : "text-red-500"
                           )}>{item.stock}</span>
                           <span className="text-gray-300 font-bold">/</span>
-                          <span className="text-gray-400 font-black text-sm">{item.stock}</span>
+                          <span className="text-gray-400 font-black text-sm">{item.stockTotal}</span>
                        </div>
                     </TableCell>
                     <TableCell className="px-6 py-5">
                        <span className={cn(
                          "px-3 py-1.5 rounded-xl text-[10px] font-black uppercase tracking-widest",
-                         item.stock > item.lowStockThreshold 
-                           ? "bg-green-100 text-green-700" 
-                           : "bg-red-100 text-red-700"
+                         kondisiInfo.color
                        )}>
-                         {item.stock > item.lowStockThreshold ? "Excellent" : "Low Stock"}
+                         {kondisiInfo.label}
                        </span>
+                    </TableCell>
+                    <TableCell className="px-6 py-5">
+                       <div className="flex items-center gap-1.5 text-gray-500 text-xs font-medium">
+                          <MapPin className="w-3 h-3 text-orange-500/50 flex-shrink-0" />
+                          <span className="truncate max-w-[140px]">{item.location || "-"}</span>
+                       </div>
                     </TableCell>
                     <TableCell className="px-6 py-5 text-right">
                       <div className="flex justify-end gap-2">

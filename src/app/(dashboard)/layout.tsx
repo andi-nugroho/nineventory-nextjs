@@ -2,6 +2,7 @@ import { Sidebar } from "@/components/layout/Sidebar";
 import { Header } from "@/components/layout/Header";
 import { auth } from "@/auth";
 import { ChatbotWidget } from "@/components/layout/ChatbotWidget";
+import { redirect } from "next/navigation";
 
 export default async function DashboardLayout({
   children,

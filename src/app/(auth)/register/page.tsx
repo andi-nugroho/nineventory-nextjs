@@ -58,7 +58,16 @@ export default function RegisterPage() {
   };
 
   return (
-    <div className="bg-gray-50 min-h-screen flex items-center justify-center p-6 md:p-10 font-sans">
+    <div className="bg-gray-50 dark:bg-neutral-950 min-h-screen flex items-center justify-center p-6 md:p-10 font-sans relative">
+      <Link 
+        href="/" 
+        className="absolute top-6 left-6 md:top-10 md:left-10 flex items-center gap-2 text-sm font-medium text-gray-500 hover:text-gray-900 dark:text-neutral-400 dark:hover:text-neutral-100 transition-colors"
+      >
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-arrow-left">
+          <path d="m12 19-7-7 7-7"/><path d="M19 12H5"/>
+        </svg>
+        Back to Website
+      </Link>
       <div className="w-full max-w-sm md:max-w-4xl">
         <div className="flex flex-col gap-6">
           <div className="bg-white rounded-2xl shadow-lg overflow-hidden border border-gray-200">

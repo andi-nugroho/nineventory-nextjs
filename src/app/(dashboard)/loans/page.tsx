@@ -126,7 +126,6 @@ export default async function LoansPage() {
                                 </Link>
                               </div>
                             )}
-                        </div>
                     </TableCell>
 
                   </TableRow>

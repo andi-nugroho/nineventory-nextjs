@@ -6,7 +6,10 @@ import { z } from "zod";
 const updateSchema = z.object({
   name: z.string().min(1).optional(),
   category: z.string().min(1).optional(),
+  stockTotal: z.number().int().min(0).optional(),
   stock: z.number().int().min(0).optional(),
+  kondisi: z.enum(["BAIK", "RUSAK_RINGAN", "RUSAK_BERAT"]).optional(),
+  location: z.string().optional(),
   description: z.string().optional(),
   image: z.string().optional(),
   lowStockThreshold: z.number().int().min(0).optional(),

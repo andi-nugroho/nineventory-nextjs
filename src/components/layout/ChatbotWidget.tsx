@@ -16,10 +16,27 @@ import ReactMarkdown from "react-markdown";
 
 export function ChatbotWidget() {
   const [isOpen, setIsOpen] = useState(false);
+  const [input, setInput] = useState("");
   const scrollRef = useRef<HTMLDivElement>(null);
-  const { messages, input, handleInputChange, handleSubmit, isLoading } = useChat({
-    api: "/api/chat",
-  });
+  const chat = useChat({ api: "/api/chat" } as any) as any;
+  const { messages = [], sendMessage, isLoading } = chat;
+
+  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    setInput(e.target.value);
+  };
+
+  const handleSubmit = async (e?: React.FormEvent) => {
+    e?.preventDefault();
+    if (!input.trim() || isLoading) return;
+    
+    const currentInput = input;
+    setInput("");
+    try {
+        await sendMessage({ text: currentInput });
+    } catch (err) {
+        console.error("Chat error:", err);
+    }
+  };
 
   useEffect(() => {
     if (scrollRef.current) {
@@ -113,9 +130,7 @@ export function ChatbotWidget() {
                            <button 
                              key={i}
                              onClick={() => {
-                                handleInputChange({ target: { value: s } } as any);
-                                // Note: handleSubmit will be called on next tick normally, 
-                                // but we might need to manually trigger it or wait for state update.
+                                setInput(s);
                              }}
                              className="text-left p-3 rounded-xl bg-zinc-800/40 border border-white/5 text-xs text-zinc-300 hover:bg-zinc-800 hover:border-orange-500/50 transition-all font-medium"
                            >
@@ -126,7 +141,7 @@ export function ChatbotWidget() {
                   </div>
                 )}
 
-                {messages.map((m) => (
+                {messages.map((m: any) => (
                   <div 
                     key={m.id} 
                     className={cn(
@@ -145,9 +160,13 @@ export function ChatbotWidget() {
                             ? "bg-orange-600 border-orange-500 text-white rounded-tr-none" 
                             : "bg-zinc-800/80 border-white/5 text-zinc-100 rounded-tl-none"
                     )}>
-                        <ReactMarkdown className="prose prose-invert prose-sm">
-                            {m.content}
-                        </ReactMarkdown>
+                        <div className="prose prose-invert prose-sm">
+                            {m.parts?.map((part: any, i: number) => 
+                                part.type === "text" ? (
+                                    <ReactMarkdown key={i}>{part.text}</ReactMarkdown>
+                                ) : null
+                            )}
+                        </div>
                     </div>
                     {m.role === "user" && (
                         <div className="w-8 h-8 rounded-full bg-zinc-700 flex items-center justify-center flex-shrink-0">

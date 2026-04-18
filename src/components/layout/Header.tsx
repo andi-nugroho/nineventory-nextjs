@@ -112,7 +112,7 @@ export function Header() {
                   <div className="h-px bg-gray-50 dark:bg-gray-700/50 my-2" />
                   
                   <button 
-                    onClick={() => signOut()}
+                    onClick={() => signOut({ callbackUrl: "/" })}
                     className="w-full px-5 py-3 text-left text-sm font-black text-red-600 hover:bg-red-50 dark:hover:bg-red-950/30 flex items-center gap-3 transition-colors uppercase tracking-widest italic"
                   >
                     <LogOut className="w-4 h-4" />

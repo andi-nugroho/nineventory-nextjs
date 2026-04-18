@@ -9,11 +9,22 @@ import {
   ShieldCheck, 
   Info,
   Clock,
-  ArrowRight
+  ArrowRight,
+  Layers,
+  Wrench
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
+
+function getKondisiLabel(kondisi: string) {
+  switch (kondisi) {
+    case "BAIK": return "Baik";
+    case "RUSAK_RINGAN": return "Rusak Ringan";
+    case "RUSAK_BERAT": return "Rusak Berat";
+    default: return kondisi;
+  }
+}
 
 export default async function ItemDetailPage({
   params,
@@ -83,9 +94,9 @@ export default async function ItemDetailPage({
 
             <div className="grid grid-cols-2 gap-4">
                 {[
-                    { label: "Asset Volume", val: item.stock, icon: Box, sub: "Units" },
-                    { label: "Auth Protocol", val: "N/A", icon: ShieldCheck, sub: "Level" },
-                    { label: "Deployment", val: "Main Wing", icon: MapPin, sub: "Location" },
+                    { label: "Stok Tersedia", val: `${item.stock}/${item.stockTotal}`, icon: Layers, sub: "Units" },
+                    { label: "Kondisi", val: getKondisiLabel(item.kondisi), icon: Wrench, sub: "Status" },
+                    { label: "Lokasi", val: item.location || "Unassigned", icon: MapPin, sub: "Location" },
                     { label: "Status", val: item.stock > item.lowStockThreshold ? "Reliable" : "Critical", icon: Info, sub: "Health" },
                 ].map((spec, i) => (
                     <div key={i} className="p-6 bg-white dark:bg-gray-800 rounded-3xl border border-gray-100 dark:border-gray-700 shadow-sm space-y-3">

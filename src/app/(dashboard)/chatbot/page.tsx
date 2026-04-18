@@ -7,14 +7,30 @@ import { Input } from "@/components/ui/input";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import ReactMarkdown from "react-markdown";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 
 export default function ChatbotPage() {
-  // @ts-ignore
-  const { messages, input, handleInputChange, handleSubmit, isLoading, reload } = useChat({
-    api: "/api/chat",
-  });
+  const [input, setInput] = useState("");
+  const chat = useChat({ api: "/api/chat" } as any) as any;
+  const { messages = [], sendMessage, isLoading, regenerate } = chat;
   const scrollRef = useRef<HTMLDivElement>(null);
+
+  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    setInput(e.target.value);
+  };
+
+  const handleSubmit = async (e?: React.FormEvent) => {
+    e?.preventDefault();
+    if (!input.trim() || isLoading) return;
+    
+    const currentInput = input;
+    setInput("");
+    try {
+        await sendMessage({ text: currentInput });
+    } catch (err) {
+        console.error("Chat error:", err);
+    }
+  };
 
   useEffect(() => {
     if (scrollRef.current) {
@@ -31,7 +47,7 @@ export default function ChatbotPage() {
             AI Assistant
           </CardTitle>
           {messages.length > 0 && (
-             <Button variant="ghost" size="icon" onClick={() => reload()} disabled={isLoading}>
+             <Button variant="ghost" size="icon" onClick={() => regenerate()} disabled={isLoading}>
                  <RefreshCcw className="w-4 h-4 text-purple-600" />
              </Button>
           )}
@@ -46,7 +62,7 @@ export default function ChatbotPage() {
                 <p className="text-sm">Tanyakan tentang stok barang, atau riwayat pinjaman Anda.</p>
               </div>
             ) : (
-              messages.map((m) => (
+              messages.map((m: any) => (
                 <div
                   key={m.id}
                   className={`flex gap-3 max-w-[85%] ${
@@ -67,9 +83,13 @@ export default function ChatbotPage() {
                         : "bg-gray-100 text-gray-800 rounded-bl-none"
                     }`}
                   >
-                    <ReactMarkdown className={m.role === "assistant" ? "prose prose-sm max-w-none" : ""}>
-                      {m.content}
-                    </ReactMarkdown>
+                    <div className={m.role === "assistant" ? "prose prose-sm max-w-none dark:prose-invert" : ""}>
+                      {m.parts?.map((part: any, i: number) => 
+                        part.type === "text" ? (
+                          <ReactMarkdown key={i}>{part.text}</ReactMarkdown>
+                        ) : null
+                      )}
+                    </div>
                   </div>
                 </div>
               ))

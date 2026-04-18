@@ -16,7 +16,8 @@ export async function GET(
     where: { id },
     include: {
       loanDetails: { include: { inventory: true } },
-      user: { select: { id: true, name: true, email: true, role: true } },
+      user: { select: { id: true, name: true, username: true, email: true, role: true } },
+      employee: true,
     },
   });
 
@@ -53,7 +54,7 @@ export async function PATCH(
     return new NextResponse("Forbidden", { status: 403 });
   }
 
-  // Business logic: only admin can approve/reject. Only user/admin can return if approved.
+  // Business logic: only admin can approve/reject
   if (status === "APPROVED" || status === "REJECTED") {
     if (session.user.role !== "ADMIN") return new NextResponse("Admin only", { status: 403 });
   }
@@ -70,21 +71,28 @@ export async function PATCH(
         }
       }
 
-      // If status changes to RETURNED, restore stock
+      // If status changes to RETURNED, restore stock + set tanggalKembali
       if (status === "RETURNED" && loan.status === "APPROVED") {
         for (const detail of loan.loanDetails) {
           await tx.inventory.update({
             where: { id: detail.inventoryId },
             data: { stock: { increment: detail.quantity } },
           });
+
+          // Mark returned quantity
+          await tx.loanDetail.update({
+            where: { id: detail.id },
+            data: { returnedQuantity: detail.quantity },
+          });
         }
       }
 
       return tx.loan.update({
         where: { id },
-        data: { 
+        data: {
           status,
           adminNotes: adminNotes || loan.adminNotes,
+          ...(status === "RETURNED" ? { tanggalKembali: new Date() } : {}),
         },
       });
     });
@@ -94,4 +102,3 @@ export async function PATCH(
     return new NextResponse(error.message, { status: 500 });
   }
 }
-
