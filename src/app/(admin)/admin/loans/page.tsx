@@ -22,7 +22,7 @@ export default async function AdminLoansPage() {
   const loans = await prisma.loan.findMany({
     include: {
       user: true,
-      items: {
+      loanDetails: {
         include: {
           inventory: true,
         },
@@ -78,7 +78,7 @@ export default async function AdminLoansPage() {
                    <div className="space-y-2">
                        <span className="text-gray-400 font-black uppercase tracking-widest text-[10px]">Requested Items</span>
                        <ul className="space-y-2">
-                          {loan.items.map((item) => (
+                          {loan.loanDetails.map((item) => (
                             <li key={item.id} className="flex items-center justify-between font-bold text-sm bg-gray-50 dark:bg-gray-900/50 p-3 rounded-xl border border-gray-100">
                                <span className="text-gray-700 dark:text-gray-300">{item.inventory.name}</span>
                                <span className="text-orange-600 font-black text-xs bg-orange-50 px-2 py-0.5 rounded-md">x{item.quantity}</span>
@@ -126,14 +126,14 @@ export default async function AdminLoansPage() {
                     <div className="font-black text-gray-900 dark:text-white font-heading italic">{loan.user.name}</div>
                   </TableCell>
                   <TableCell className="px-8 py-6">
-                    <span className="text-gray-500 font-bold text-sm tracking-tight">{loan.items.length} Secure Asset(s)</span>
+                    <span className="text-gray-500 font-bold text-sm tracking-tight">{loan.loanDetails.length} Secure Asset(s)</span>
                   </TableCell>
                   <TableCell className="px-8 py-6">
                     <span className="text-gray-400 font-black text-[11px] uppercase">{formatDateTime(loan.createdAt)}</span>
                   </TableCell>
                   <TableCell className="px-8 py-6">
                     <span className="text-gray-900 dark:text-white font-black italic text-sm">
-                      {loan.returnDate ? formatDateTime(loan.returnDate) : "-"}
+                      {"returnDate" in loan && loan.returnDate ? formatDateTime(loan.returnDate as Date) : "-"}
                     </span>
                   </TableCell>
                   <TableCell className="px-8 py-6">

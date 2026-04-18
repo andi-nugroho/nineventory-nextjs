@@ -2,13 +2,8 @@
 
 import { useState } from "react";
 import { signIn } from "next-auth/react";
-import { useRouter } from "next/navigation";
 import { useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import { Apple, Chrome, Github, Loader2 } from "lucide-react";
 import Image from "next/image";
 
 export default function LoginPage() {
@@ -36,6 +31,7 @@ export default function LoginPage() {
         setError("Invalid email or password");
       } else {
         router.push(callbackUrl);
+        router.refresh();
       }
     } catch (err) {
       setError("An unexpected error occurred");
@@ -48,136 +44,117 @@ export default function LoginPage() {
     <div className="bg-gray-50 min-h-screen flex items-center justify-center p-6 md:p-10 font-sans">
       <div className="w-full max-w-sm md:max-w-4xl">
         <div className="flex flex-col gap-6">
-          <div className="bg-white rounded-3xl shadow-2xl overflow-hidden border border-gray-100">
-            <div className="grid md:grid-cols-2 min-h-[600px]">
+          <div className="bg-white rounded-2xl shadow-lg overflow-hidden border border-gray-200">
+            <div className="grid md:grid-cols-2">
               {/* Form Side */}
-              <div className="p-8 md:p-12 flex flex-col justify-center">
+              <div className="p-6 md:p-8">
                 <form onSubmit={handleSubmit} className="space-y-6">
-                  <div className="flex flex-col items-center gap-2 text-center mb-8">
-                    <Image src="/assets/images/logo.svg" alt="NINEVENTORY" width={40} height={40} className="mb-2" />
-                    <h1 className="text-3xl font-black font-heading italic tracking-tighter text-gray-900">Welcome Back</h1>
-                    <p className="text-gray-500 font-medium text-sm">Access the secure inventory protocol</p>
+                  <div className="flex flex-col items-center gap-2 text-center">
+                    <img 
+                      src="/favicon.svg" 
+                      alt="NINEVENTORY" 
+                      className="h-16 w-16 mb-2" 
+                    />
+                    <h1 className="text-2xl font-bold text-gray-900">Welcome back</h1>
+                    <p className="text-gray-600 text-sm">Login to your NINEVENTORY account</p>
                   </div>
 
                   {error && (
-                    <div className="bg-red-50 border border-red-100 text-red-600 px-4 py-3 rounded-xl text-sm font-bold flex items-center gap-2">
-                      <span className="w-1.5 h-1.5 rounded-full bg-red-600 animate-pulse"></span>
+                    <div className="bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-lg text-sm">
                       {error}
                     </div>
                   )}
 
-                  <div className="space-y-4">
-                    <div className="space-y-2">
-                      <Label htmlFor="email" className="text-[10px] font-black uppercase tracking-widest text-gray-400">Email Identifier</Label>
-                      <Input
-                        id="email"
-                        type="email"
-                        placeholder="operator@nineventory.com"
-                        required
-                        value={email}
-                        onChange={(e) => setEmail(e.target.value)}
-                        className="h-12 rounded-xl bg-gray-50 border-transparent focus:bg-white focus:border-red-500 focus:ring-4 focus:ring-red-500/10 transition-all font-medium"
-                      />
-                    </div>
-
-                    <div className="space-y-2">
-                      <div className="flex items-center justify-between">
-                        <Label htmlFor="password" className="text-[10px] font-black uppercase tracking-widest text-gray-400">Security Key</Label>
-                        <Link href="#" className="text-[10px] font-black uppercase tracking-widest text-gray-400 hover:text-red-600 transition-colors">Forgot Access?</Link>
-                      </div>
-                      <Input
-                        id="password"
-                        type="password"
-                        required
-                        value={password}
-                        onChange={(e) => setPassword(e.target.value)}
-                        className="h-12 rounded-xl bg-gray-50 border-transparent focus:bg-white focus:border-red-500 focus:ring-4 focus:ring-red-500/10 transition-all font-medium"
-                      />
-                    </div>
+                  <div className="space-y-2">
+                    <label htmlFor="email" className="block text-sm font-medium text-gray-700">Email</label>
+                    <input
+                      type="email"
+                      id="email"
+                      placeholder="m@example.com"
+                      required
+                      value={email}
+                      onChange={(e) => setEmail(e.target.value)}
+                      className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-transparent transition"
+                    />
                   </div>
 
-                  <Button
+                  <div className="space-y-2">
+                    <div className="flex items-center justify-between">
+                      <label htmlFor="password" title="Password" className="block text-sm font-medium text-gray-700">Password</label>
+                      <Link href="#" className="text-sm text-gray-600 hover:text-gray-900 hover:underline">Forgot password?</Link>
+                    </div>
+                    <input
+                      type="password"
+                      id="password"
+                      required
+                      value={password}
+                      onChange={(e) => setPassword(e.target.value)}
+                      className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-transparent transition"
+                    />
+                  </div>
+
+                  <button
                     type="submit"
                     disabled={isLoading}
-                    className="w-full h-12 bg-gradient-to-r from-red-600 to-orange-600 hover:from-red-700 hover:to-orange-700 text-white font-black uppercase tracking-widest text-xs rounded-xl shadow-xl shadow-red-600/20 transition-all hover:scale-[1.02] active:scale-95 italic"
+                    className="w-full bg-gradient-to-r from-red-500 to-orange-500 text-white font-medium py-2.5 rounded-lg hover:shadow-lg hover:shadow-red-500/50 transition-all duration-300 disabled:opacity-70"
                   >
-                    {isLoading ? <Loader2 className="w-4 h-4 animate-spin mr-2" /> : "Establish Connection"}
-                  </Button>
+                    {isLoading ? "Authenticating..." : "Login"}
+                  </button>
 
                   <div className="relative">
                     <div className="absolute inset-0 flex items-center">
-                      <div className="w-full border-t border-gray-100"></div>
+                      <div className="w-full border-t border-gray-300"></div>
                     </div>
-                    <div className="relative flex justify-center text-[10px] font-black uppercase tracking-[0.3em] text-gray-300">
-                      <span className="bg-white px-4 italic">Or Sync via</span>
+                    <div className="relative flex justify-center text-sm">
+                      <span className="px-2 bg-white text-gray-500">Or continue with</span>
                     </div>
                   </div>
 
-                  <div className="grid grid-cols-3 gap-4">
-                    <Button variant="outline" type="button" className="h-12 rounded-xl border-gray-100 hover:bg-gray-50 hover:text-black">
-                      <Apple className="w-5 h-5" />
-                    </Button>
-                    <Button variant="outline" type="button" className="h-12 rounded-xl border-gray-100 hover:bg-gray-50 hover:text-black">
-                      <Chrome className="w-5 h-5" />
-                    </Button>
-                    <Button variant="outline" type="button" className="h-12 rounded-xl border-gray-100 hover:bg-gray-50 hover:text-black">
-                      <Github className="w-5 h-5" />
-                    </Button>
+                  <div className="grid grid-cols-3 gap-3">
+                    <button type="button" className="flex items-center justify-center px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-50 transition">
+                      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" className="w-5 h-5">
+                        <path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701" fill="currentColor"/>
+                      </svg>
+                    </button>
+                    <button type="button" className="flex items-center justify-center px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-50 transition">
+                      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" className="w-5 h-5">
+                        <path d="M12.48 10.92v3.28h7.84c-.24 1.84-.853 3.187-1.787 4.133-1.147 1.147-2.933 2.4-6.053 2.4-4.827 0-8.6-3.893-8.6-8.72s3.773-8.72 8.6-8.72c2.6 0 4.507 1.027 5.907 2.347l2.307-2.307C18.747 1.44 16.133 0 12.48 0 5.867 0 .307 5.387.307 12s5.56 12 12.173 12c3.573 0 6.267-1.173 8.373-3.36 2.16-2.16 2.84-5.213 2.84-7.667 0-.76-.053-1.467-.173-2.053H12.48z" fill="currentColor"/>
+                      </svg>
+                    </button>
+                    <button type="button" className="flex items-center justify-center px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-50 transition">
+                      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" className="w-5 h-5">
+                        <path d="M6.915 4.03c-1.968 0-3.683 1.28-4.871 3.113C.704 9.208 0 11.883 0 14.449c0 .706.07 1.369.21 1.973a6.624 6.624 0 0 0 .265.86 5.297 5.297 0 0 0 .371.761c.696 1.159 1.818 1.927 3.593 1.927 1.497 0 2.633-.671 3.965-2.444.76-1.012 1.144-1.626 2.663-4.32l.756-1.339.186-.325c.061.1.121.196.183.3l2.152 3.595c.724 1.21 1.665 2.556 2.47 3.314 1.046.987 1.992 1.22 3.06 1.22 1.075 0 1.876-.355 2.455-.843a3.743 3.743 0 0 0 .81-.973c.542-.939.861-2.127.861-3.745 0-2.72-.681-5.357-2.084-7.45-1.282-1.912-2.957-2.93-4.716-2.93-1.047 0-2.088.467-3.053 1.308-.652.57-1.257 1.29-1.82 2.05-.69-.875-1.335-1.547-1.958-2.056-1.182-.966-2.315-1.303-3.454-1.303zm10.16 2.053c1.147 0 2.188.758 2.992 1.999 1.132 1.748 1.647 4.195 1.647 6.4 0 1.548-.368 2.9-1.839 2.9-.58 0-1.027-.23-1.664-1.004-.496-.601-1.343-1.878-2.832-4.358l-.617-1.028a44.908 44.908 0 0 0-1.255-1.98c.07-.109.141-.224.211-.327 1.12-1.667 2.118-2.602 3.358-2.602zm-10.201.553c1.265 0 2.058.791 2.675 1.446.307.327.737.871 1.234 1.579l-1.02 1.566c-.757 1.163-1.882 3.017-2.837 4.338-1.191 1.649-1.81 1.817-2.486 1.817-.524 0-1.038-.237-1.383-.794-.263-.426-.464-1.13-.464-2.046 0-2.221.63-4.535 1.66-6.088.454-.687.964-1.226 1.533-1.533a2.264 2.264 0 0 1 1.088-.285z" fill="currentColor"/>
+                      </svg>
+                    </button>
                   </div>
 
-                  <p className="text-center text-[11px] font-black uppercase tracking-widest text-gray-400">
-                    New operative? <Link href="/register" className="text-red-600 hover:underline italic">Create Profile</Link>
+                  <p className="text-center text-sm text-gray-600">
+                    Don&apos;t have an account? <Link href="/register" className="text-red-600 hover:text-red-700 font-medium hover:underline">Sign up</Link>
                   </p>
                 </form>
               </div>
 
               {/* Video Side */}
-              <div className="relative hidden md:flex bg-black">
+              <div className="relative hidden md:block bg-gray-900">
                 <video
                   autoPlay
                   loop
                   muted
                   playsInline
-                  className="absolute inset-0 w-full h-full object-cover opacity-60"
+                  className="absolute inset-0 w-full h-full object-cover opacity-80"
                 >
                   <source src="/assets/images/Coin-Falling3.webm" type="video/webm" />
                 </video>
-                <div className="absolute inset-0 bg-gradient-to-br from-red-600/30 to-orange-600/30 backdrop-blur-[2px]" />
-                <div className="absolute inset-0 flex items-center justify-center p-12 text-center">
-                   <div className="space-y-4">
-                      <div className="inline-block p-4 rounded-3xl bg-white/10 backdrop-blur-xl border border-white/10 mb-6">
-                         <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-red-500 to-orange-500 flex items-center justify-center shadow-2xl">
-                            <Loader2 className="w-6 h-6 text-white animate-pulse" />
-                         </div>
-                      </div>
-                      <h2 className="text-4xl font-black font-heading italic tracking-tighter text-white">Encrypted Core</h2>
-                      <p className="text-white/60 font-medium text-lg leading-relaxed">
-                        Accessing the next-generation inventory management interface.
-                      </p>
-                   </div>
-                </div>
+                <div className="absolute inset-0 bg-gradient-to-br from-red-500/20 to-orange-500/20"></div>
               </div>
             </div>
           </div>
-                onChange={(e) => setPassword(e.target.value)}
-                required
-                className="bg-black/40 border-white/10 rounded-2xl px-5 py-6 focus:border-red-500 focus:ring-4 focus:ring-red-500/10 transition-all placeholder:text-white/20"
-              />
-            </div>
-          </CardContent>
-          <CardFooter className="flex flex-col space-y-6 px-10 pb-12 pt-4">
-            <Button type="submit" className="w-full h-14 rounded-2xl bg-white text-black font-black uppercase tracking-widest hover:bg-red-600 hover:text-white transition-all shadow-xl disabled:opacity-50" disabled={loading}>
-              {loading ? "Authenticating..." : "Establish Session"}
-            </Button>
-            <div className="text-center text-sm font-medium">
-              <span className="text-white/40">Belum punya izin akses?</span>{" "}
-              <Link href="/register" className="text-red-500 font-bold hover:underline underline-offset-4 ml-1">
-                Request Access
-              </Link>
-            </div>
-          </CardFooter>
-        </form>
-      </Card>
+
+          <p className="text-center text-xs text-gray-600">
+            By clicking continue, you agree to our <Link href="#" className="underline hover:text-gray-900">Terms of Service</Link> and <Link href="#" className="underline hover:text-gray-900">Privacy Policy</Link>.
+          </p>
+        </div>
+      </div>
     </div>
   );
 }

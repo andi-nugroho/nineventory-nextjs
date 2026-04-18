@@ -17,6 +17,7 @@ import {
   TableHeader, 
   TableRow 
 } from "@/components/ui/table";
+import { Button } from "@/components/ui/button";
 
 export default async function ReportsPage() {
   const lowStockItems = await prisma.inventory.findMany({
