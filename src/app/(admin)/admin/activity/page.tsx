@@ -36,14 +36,14 @@ export default async function ActivityPage() {
   return (
     <div className="space-y-10 max-w-7xl mx-auto pb-20">
       <div className="space-y-1">
-        <h1 className="text-3xl font-black font-heading tracking-tight italic text-gray-900">Activity Protocol</h1>
+        <h1 className="text-3xl font-black font-heading tracking-tight  text-gray-900">Activity Protocol</h1>
         <p className="text-gray-500 font-medium">Historical audit trail of all asset movements and authorizations.</p>
       </div>
 
-      <div className="bg-white dark:bg-gray-800 rounded-[2.5rem] border border-gray-100 dark:border-gray-700 overflow-hidden shadow-2xl shadow-gray-200/50">
-        <div className="p-8 border-b border-gray-100 dark:border-gray-700 flex justify-between items-center">
-            <h3 className="text-sm font-black font-heading uppercase tracking-widest text-gray-400 italic">Full System Logs</h3>
-            <Badge className="bg-orange-50 text-orange-600 border-orange-100 font-black tracking-widest text-[10px] uppercase italic">{activities.length} Events Logged</Badge>
+      <div className="bg-white dark:bg-neutral-950 rounded-[2.5rem] border border-gray-100 dark:border-white/5 overflow-hidden shadow-2xl shadow-gray-200/50">
+        <div className="p-8 border-b border-gray-100 dark:border-white/5 flex justify-between items-center">
+            <h3 className="text-sm font-black font-heading uppercase tracking-widest text-gray-400 ">Full System Logs</h3>
+            <Badge className="bg-orange-50 text-orange-600 border-orange-100 font-black tracking-widest text-[10px] uppercase ">{activities.length} Events Logged</Badge>
         </div>
         
         <div className="overflow-x-auto">
@@ -70,7 +70,7 @@ export default async function ActivityPage() {
                   <TableRow key={item.id} className="border-none hover:bg-gray-50 transition-colors group">
                     <TableCell className="px-8 py-6">
                         <div className="flex items-center gap-4">
-                            <div className="w-10 h-10 rounded-2xl bg-gray-50 border border-gray-100 flex items-center justify-center font-black text-gray-400 text-sm font-heading italic uppercase">
+                            <div className="w-10 h-10 rounded-2xl bg-gray-50 border border-gray-100 flex items-center justify-center font-black text-gray-400 text-sm font-heading  uppercase">
                                 {item.user.name[0]}
                             </div>
                             <div>
@@ -97,7 +97,7 @@ export default async function ActivityPage() {
                     </TableCell>
                     <TableCell className="px-8 py-6">
                         <Badge className={cn(
-                            "font-black text-[9px] uppercase tracking-widest px-3 py-1.5 rounded-lg border italic",
+                            "font-black text-[9px] uppercase tracking-widest px-3 py-1.5 rounded-lg border ",
                             item.status === "RETURNED" ? "bg-blue-50 text-blue-600 border-blue-100 shadow-sm shadow-blue-500/10" :
                             item.status === "APPROVED" ? "bg-green-50 text-green-600 border-green-100 shadow-sm shadow-green-500/10" :
                             "bg-amber-50 text-amber-600 border-amber-100 shadow-sm shadow-amber-500/10"

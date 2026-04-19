@@ -27,7 +27,7 @@ export default async function InventoryPage({
   return (
     <div className="space-y-8 max-w-7xl mx-auto pb-20">
       {/* Search and Filters Card as per original design */}
-      <div className="bg-white dark:bg-gray-800 p-6 rounded-[2rem] border border-gray-100 dark:border-gray-700 shadow-2xl shadow-gray-200/50">
+      <div className="bg-white dark:bg-neutral-950 p-6 rounded-[2rem] border border-gray-100 dark:border-white/5 shadow-2xl shadow-gray-200/50">
         <form className="flex flex-col md:flex-row gap-4">
           <div className="relative flex-1">
             <Search className="absolute left-5 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" />
@@ -35,15 +35,15 @@ export default async function InventoryPage({
               type="text" 
               name="search" 
               defaultValue={search}
-              placeholder="Search assets by name or ID..." 
-              className="w-full pl-14 pr-6 py-4 rounded-2xl bg-gray-50 dark:bg-gray-900 border border-transparent focus:bg-white focus:border-orange-500 focus:ring-4 focus:ring-orange-500/10 outline-none transition-all font-medium placeholder:text-gray-400"
+              placeholder="Search equipment by name or ID..." 
+              className="w-full pl-14 pr-6 py-4 rounded-2xl bg-gray-50 dark:bg-black border border-transparent focus:bg-white focus:border-orange-500 focus:ring-4 focus:ring-orange-500/10 outline-none transition-all font-medium placeholder:text-gray-400"
             />
           </div>
           <div className="w-full md:w-56">
             <select 
               name="category" 
               defaultValue={category}
-              className="w-full px-6 py-4 rounded-2xl bg-gray-50 dark:bg-gray-900 border border-transparent focus:bg-white focus:border-orange-500 focus:ring-4 focus:ring-orange-500/10 outline-none transition-all font-bold text-gray-700 dark:text-gray-200 appearance-none cursor-pointer"
+              className="w-full px-6 py-4 rounded-2xl bg-gray-50 dark:bg-black border border-transparent focus:bg-white focus:border-orange-500 focus:ring-4 focus:ring-orange-500/10 outline-none transition-all font-bold text-gray-700 dark:text-gray-200 appearance-none cursor-pointer"
             >
               <option value="">All Categories</option>
               {categories.map((cat) => (
@@ -52,24 +52,24 @@ export default async function InventoryPage({
             </select>
           </div>
           <button type="submit" className="bg-gray-900 text-white px-8 py-4 rounded-2xl font-black uppercase tracking-widest text-xs hover:bg-orange-600 transition-all active:scale-95 shadow-lg">
-            Scan Database
+            Find Equipment
           </button>
         </form>
       </div>
 
       {items.length === 0 ? (
         <div className="text-center py-32 space-y-4">
-          <div className="w-24 h-24 bg-gray-100 dark:bg-gray-800 rounded-full flex items-center justify-center mx-auto mb-6">
+          <div className="w-24 h-24 bg-gray-100 dark:bg-neutral-950 rounded-full flex items-center justify-center mx-auto mb-6">
             <PackageOpen className="w-12 h-12 text-gray-400" />
           </div>
-          <h3 className="text-2xl font-black font-heading italic text-gray-900 dark:text-white">No items found</h3>
-          <p className="text-gray-500 dark:text-gray-400 font-medium">Try adjusting your search or category protocol.</p>
-          <Link href="/inventory" className="inline-block mt-4 px-8 py-3 bg-orange-50 text-orange-600 rounded-xl font-black uppercase tracking-widest text-xs hover:bg-orange-100 transition-all">Reset Sync</Link>
+          <h3 className="text-2xl font-black font-heading  text-gray-900 dark:text-white">No items found</h3>
+          <p className="text-gray-500 dark:text-gray-400 font-medium">Try adjusting your search filters.</p>
+          <Link href="/inventory" className="inline-block mt-4 px-8 py-3 bg-orange-50 text-orange-600 rounded-xl font-black uppercase tracking-widest text-xs hover:bg-orange-100 transition-all">Reset Filters</Link>
         </div>
       ) : (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
           {items.map((item) => (
-            <div key={item.id} className="group bg-white dark:bg-gray-800 rounded-[2.5rem] border border-gray-100 dark:border-gray-700 overflow-hidden hover:shadow-3xl hover:shadow-orange-500/10 transition-all duration-500 flex flex-col h-full relative">
+            <div key={item.id} className="group bg-white dark:bg-neutral-950 rounded-[2.5rem] border border-gray-100 dark:border-white/5 overflow-hidden hover:shadow-3xl hover:shadow-orange-500/10 transition-all duration-500 flex flex-col h-full relative">
               <div className="h-56 bg-gray-50 dark:bg-gray-750 relative overflow-hidden">
                  <div className="absolute top-5 right-5 z-20">
                     <span className={cn(
@@ -103,11 +103,11 @@ export default async function InventoryPage({
                  </div>
                  
                  <div className="space-y-2">
-                    <h3 className="text-xl font-black font-heading italic text-gray-900 dark:text-white line-clamp-1 group-hover:text-orange-500 transition-colors">
+                    <h3 className="text-xl font-black font-heading  text-gray-900 dark:text-white line-clamp-1 group-hover:text-orange-500 transition-colors">
                       {item.name}
                     </h3>
                     <p className="text-sm text-gray-500 dark:text-gray-400 line-clamp-2 leading-relaxed font-medium">
-                      {item.description || "Infrastruktur aset tanpa deskripsi spesifik dalam database."}
+                      {item.description || "No specific description available for this equipment in the database."}
                     </p>
                  </div>
 

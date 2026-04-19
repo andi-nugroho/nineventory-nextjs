@@ -31,26 +31,26 @@ export function Sidebar({ role }: { role: string }) {
 
   const links = [
     { href: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
-    { href: "/inventory", label: "Browse Inventory", icon: Search },
+    { href: "/inventory", label: "Equipment List", icon: Search },
     ...(isAdmin ? [] : [
-      { href: "/loans/new", label: "New Request", icon: PlusCircle },
-      { href: "/loans", label: "History", icon: History },
+      { href: "/loans/new", label: "Loan Request", icon: PlusCircle },
+      { href: "/loans", label: "Loan History", icon: History },
     ]),
     ...(isAdmin ? [
       { divider: true },
-      { href: "/admin/inventory", label: "Asset Management", icon: Package },
-      { href: "/admin/employees", label: "Operative Registry", icon: Users },
-      { href: "/admin/loans", label: "Allocation Protocol", icon: CheckSquare },
+      { href: "/admin/inventory", label: "Manage Equipment", icon: Package },
+      { href: "/admin/employees", label: "Employee Registry", icon: Users },
+      { href: "/admin/loans", label: "Loan Management", icon: CheckSquare },
       { href: "/admin/activity", label: "Activity Logs", icon: Activity },
-      { href: "/admin/reports", label: "Intelligence", icon: PieChart },
-      { href: "/admin/backup", label: "Infrastructure", icon: Database },
+      { href: "/admin/reports", label: "Reports & Analytics", icon: PieChart },
+      { href: "/admin/backup", label: "Backup & System", icon: Database },
     ] : []),
   ];
 
   return (
     <>
       {/* Mobile Trigger */}
-      <div className="md:hidden h-16 bg-white dark:bg-neutral-900 border-b border-neutral-200 dark:border-neutral-700 w-full flex items-center justify-between px-4 fixed top-0 z-50">
+      <div className="md:hidden h-16 bg-white dark:bg-black border-b border-neutral-200 dark:border-white/5 w-full flex items-center justify-between px-4 fixed top-0 z-50">
         <div className="flex items-center gap-2">
           <Image src="/logo.svg" alt="Logo" width={32} height={32} className="w-8 h-8 rounded-lg flex-shrink-0" />
           <span className="font-bold text-lg text-neutral-700 dark:text-neutral-200">NINEVENTORY</span>
@@ -76,7 +76,7 @@ export function Sidebar({ role }: { role: string }) {
               animate={{ x: 0 }}
               exit={{ x: "-100%" }}
               transition={{ type: "spring", damping: 25, stiffness: 200 }}
-              className="fixed inset-y-0 left-0 z-[110] w-64 bg-white dark:bg-neutral-900 border-r border-neutral-200 dark:border-neutral-700 p-4 md:hidden"
+              className="fixed inset-y-0 left-0 z-[110] w-64 bg-white dark:bg-black border-r border-neutral-200 dark:border-white/5 p-4 md:hidden"
             >
               <div className="flex flex-col h-full">
                 <div className="flex items-center justify-between mb-6">
@@ -101,7 +101,7 @@ export function Sidebar({ role }: { role: string }) {
                         onClick={() => setMobileOpen(false)}
                         className={cn(
                           "flex items-center gap-3 p-2 rounded-lg transition-colors",
-                          pathname === link.href ? "bg-neutral-100 dark:bg-neutral-800" : "hover:bg-neutral-100 dark:hover:bg-neutral-800"
+                          pathname === link.href ? "bg-neutral-100 dark:bg-neutral-950" : "hover:bg-neutral-100 dark:hover:bg-neutral-800"
                         )}
                       >
                         <Icon className="w-5 h-5 text-neutral-700 dark:text-neutral-200" />
@@ -110,13 +110,13 @@ export function Sidebar({ role }: { role: string }) {
                     )
                   })}
                 </nav>
-                <div className="mt-auto pt-3 border-t border-neutral-200 dark:border-neutral-700">
+                <div className="mt-auto pt-3 border-t border-neutral-200 dark:border-white/5">
                   <button 
                     onClick={() => signOut({ callbackUrl: "/" })}
                     className="flex w-full items-center gap-3 p-2 rounded-lg hover:bg-red-50 dark:hover:bg-red-900/20 text-red-600 transition-colors"
                   >
                     <LogOut className="w-5 h-5" />
-                    <span className="text-sm font-medium">Logout</span>
+                    <span className="text-sm font-medium">Log out</span>
                   </button>
                 </div>
               </div>
@@ -127,7 +127,7 @@ export function Sidebar({ role }: { role: string }) {
 
       {/* Desktop Sidebar */}
       <aside 
-        className="hidden md:flex flex-col bg-neutral-100 dark:bg-neutral-900 border-r border-neutral-200 dark:border-neutral-800 h-screen sticky top-0 flex-shrink-0 transition-all duration-300 ease-in-out relative z-40 overflow-hidden"
+        className="hidden md:flex flex-col bg-neutral-100 dark:bg-black border-r border-neutral-200 dark:border-white/10 h-screen sticky top-0 flex-shrink-0 transition-all duration-300 ease-in-out relative z-40 overflow-hidden"
         style={{ width: isOpen ? 280 : 68 }}
         onMouseEnter={() => setIsOpen(true)}
         onMouseLeave={() => setIsOpen(false)}

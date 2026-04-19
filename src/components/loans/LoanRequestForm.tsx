@@ -77,8 +77,9 @@ export function LoanRequestForm({ initialItems }: { initialItems: InventoryItem[
     }));
   };
 
-  const handleSubmit = async (e: React.FormEvent) => {
+    const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    console.log("Submit initiated", cart);
     if (cart.length === 0) return;
 
     setIsSubmitting(true);
@@ -99,9 +100,11 @@ export function LoanRequestForm({ initialItems }: { initialItems: InventoryItem[
         throw new Error(msg || "Failed to submit protocol");
       }
 
+      console.log("Submit success", response);
       router.push("/loans");
       router.refresh();
     } catch (err: any) {
+      console.error("Submit error", err);
       setError(err.message);
     } finally {
       setIsSubmitting(false);
@@ -114,23 +117,23 @@ export function LoanRequestForm({ initialItems }: { initialItems: InventoryItem[
       <div className="lg:col-span-12 xl:col-span-8 space-y-8">
         <div className="flex items-center justify-between">
             <div className="space-y-1">
-                <h3 className="text-sm font-black font-heading uppercase tracking-widest text-gray-400 italic">Available Assets</h3>
-                <p className="text-xs text-gray-500 font-medium">Select items to include in your deployment manifest.</p>
+                <h3 className="text-sm font-black font-heading uppercase tracking-widest text-gray-400 ">Available Equipment</h3>
+                <p className="text-xs text-gray-500 font-medium">Select items from the catalog to include in your request.</p>
             </div>
-            <Link href="/inventory" className="text-orange-600 font-black text-[10px] uppercase tracking-widest italic flex items-center gap-1 hover:underline">
-                View All Database <ChevronRight className="w-3 h-3" />
+            <Link href="/inventory" className="text-orange-600 font-black text-[10px] uppercase tracking-widest  flex items-center gap-1 hover:underline">
+                View All Equipment <ChevronRight className="w-3 h-3" />
             </Link>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           {initialItems.filter(item => item.stock > 0).map((item) => (
-            <div key={item.id} className="group p-5 bg-white dark:bg-gray-800 rounded-3xl border border-gray-100 dark:border-gray-700 hover:border-orange-500/30 hover:shadow-xl hover:shadow-orange-500/5 transition-all flex items-center gap-4">
-              <div className="h-16 w-16 bg-gray-50 dark:bg-gray-900 rounded-2xl flex items-center justify-center flex-shrink-0 text-gray-300">
+            <div key={item.id} className="group p-5 bg-white dark:bg-neutral-950 rounded-3xl border border-gray-100 dark:border-white/5 hover:border-orange-500/30 hover:shadow-xl hover:shadow-orange-500/5 transition-all flex items-center gap-4">
+              <div className="h-16 w-16 bg-gray-50 dark:bg-black rounded-2xl flex items-center justify-center flex-shrink-0 text-gray-300">
                 <Box className="w-8 h-8" />
               </div>
               <div className="flex-1 min-w-0">
                 <p className="text-[10px] font-black text-orange-600 uppercase tracking-widest mb-0.5">{item.category}</p>
-                <h4 className="text-sm font-black text-gray-900 dark:text-white truncate italic">{item.name}</h4>
+                <h4 className="text-sm font-black text-gray-900 dark:text-white truncate ">{item.name}</h4>
                 <p className="text-[10px] font-bold text-gray-400 uppercase tracking-tight">{item.stock} Units Available</p>
               </div>
               <Button 
@@ -156,8 +159,8 @@ export function LoanRequestForm({ initialItems }: { initialItems: InventoryItem[
         <form onSubmit={handleSubmit} className="bg-zinc-900 rounded-[2.5rem] border border-zinc-500/20 shadow-3xl overflow-hidden flex flex-col">
             <div className="p-8 border-b border-white/5 flex items-center justify-between">
                 <div>
-                    <h3 className="text-sm font-black font-heading uppercase tracking-[0.2em] text-orange-500 italic">Deployment Manifest</h3>
-                    <p className="text-[10px] text-zinc-500 font-bold uppercase tracking-widest mt-1">Review Protocol Details</p>
+                    <h3 className="text-sm font-black font-heading uppercase tracking-[0.2em] text-orange-500 ">Loan Summary</h3>
+                    <p className="text-[10px] text-zinc-500 font-bold uppercase tracking-widest mt-1">Review Items & Details</p>
                 </div>
                 <div className="h-10 w-10 bg-orange-500/10 rounded-xl flex items-center justify-center border border-orange-500/20">
                     <Clock className="w-5 h-5 text-orange-500" />
@@ -171,7 +174,7 @@ export function LoanRequestForm({ initialItems }: { initialItems: InventoryItem[
                             <div className="w-12 h-12 bg-zinc-800 rounded-full flex items-center justify-center mx-auto opacity-20">
                                 <Package className="w-6 h-6 text-zinc-400" />
                             </div>
-                            <p className="text-[10px] font-black text-zinc-600 uppercase tracking-widest italic">Manifest Empty</p>
+                            <p className="text-[10px] font-black text-zinc-600 uppercase tracking-widest ">Manifest Empty</p>
                         </div>
                     ) : (
                         <AnimatePresence initial={false}>
@@ -184,7 +187,7 @@ export function LoanRequestForm({ initialItems }: { initialItems: InventoryItem[
                                     className="flex items-center gap-4 bg-zinc-800/40 p-4 rounded-2xl border border-white/5"
                                 >
                                     <div className="flex-1 min-w-0">
-                                        <h5 className="text-xs font-black text-white truncate italic uppercase tracking-tighter">{item.name}</h5>
+                                        <h5 className="text-xs font-black text-white truncate  uppercase tracking-tighter">{item.name}</h5>
                                         <p className="text-[10px] font-bold text-zinc-500">Stock: {item.stock}</p>
                                     </div>
                                     <div className="flex items-center bg-zinc-900 rounded-xl border border-white/5 p-1">
@@ -219,13 +222,13 @@ export function LoanRequestForm({ initialItems }: { initialItems: InventoryItem[
 
                 <div className="space-y-4 pt-4 border-t border-white/5">
                     <div className="space-y-2">
-                        <label className="text-[10px] font-black text-zinc-500 uppercase tracking-widest italic flex items-center gap-2">
-                            <Info className="w-3 h-3" /> Allocation Purpose / ID
+                        <label className="text-[10px] font-black text-zinc-500 uppercase tracking-widest  flex items-center gap-2">
+                            <Info className="w-3 h-3" /> Loan Purpose / Notes
                         </label>
                         <textarea 
                             value={notes}
                             onChange={(e) => setNotes(e.target.value)}
-                            placeholder="State the protocol mission or reason for asset deployment..."
+                            placeholder="State the reason for requesting this equipment..."
                             className="w-full bg-zinc-900/50 border border-white/10 rounded-2xl p-4 text-sm text-zinc-100 placeholder:text-zinc-600 focus:outline-none focus:border-orange-500 focus:ring-4 focus:ring-orange-500/10 transition-all min-h-[100px] resize-none"
                         />
                     </div>
@@ -239,8 +242,9 @@ export function LoanRequestForm({ initialItems }: { initialItems: InventoryItem[
                 )}
 
                 <Button 
+                    type="submit"
                     disabled={cart.length === 0 || isSubmitting}
-                    className="w-full h-16 bg-orange-600 hover:bg-orange-500 disabled:opacity-50 disabled:bg-zinc-800 text-white rounded-[1.5rem] font-black uppercase tracking-widest text-xs italic gap-3 shadow-2xl shadow-orange-500/20 transition-all group"
+                    className="w-full h-16 bg-orange-600 hover:bg-orange-500 disabled:opacity-50 disabled:bg-zinc-800 text-white rounded-[1.5rem] font-black uppercase tracking-widest text-xs  gap-3 shadow-2xl shadow-orange-500/20 transition-all group"
                 >
                     {isSubmitting ? (
                         <div className="flex gap-1.5">
@@ -249,11 +253,11 @@ export function LoanRequestForm({ initialItems }: { initialItems: InventoryItem[
                             <span className="w-1.5 h-1.5 bg-white rounded-full animate-bounce" />
                         </div>
                     ) : (
-                        <>Authorize Protocol <ChevronRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" /></>
+                        <>Submit Loan Request <ChevronRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" /></>
                     )}
                 </Button>
 
-                <p className="text-[9px] text-zinc-600 text-center font-bold uppercase tracking-[0.2em]">Validated by NINEVENTORY Central Command</p>
+                <p className="text-[9px] text-zinc-600 text-center font-bold uppercase tracking-[0.2em]">Processed by NINEVENTORY System</p>
             </div>
         </form>
       </div>

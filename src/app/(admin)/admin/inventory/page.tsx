@@ -26,7 +26,7 @@ export default async function AdminInventoryPage() {
     <div className="space-y-6 max-w-7xl mx-auto">
       <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
         <div className="space-y-1">
-          <h1 className="text-3xl font-black font-heading tracking-tight italic text-gray-900 dark:text-white">Manage Inventory</h1>
+          <h1 className="text-3xl font-black font-heading tracking-tight  text-gray-900 dark:text-white">Manage Inventory</h1>
           <p className="text-gray-500 dark:text-gray-400 font-medium">Add, update, or remove assets from the database.</p>
         </div>
         <Link href="/admin/inventory/new">
@@ -36,9 +36,9 @@ export default async function AdminInventoryPage() {
         </Link>
       </div>
 
-      <div className="bg-white dark:bg-gray-800 rounded-3xl border border-gray-100 dark:border-gray-700 overflow-hidden shadow-2xl shadow-gray-200/50">
-        <div className="p-6 border-b border-gray-100 dark:border-gray-700 flex justify-between items-center">
-            <h3 className="text-lg font-black font-heading uppercase tracking-widest text-gray-400 italic">Inventory Master List</h3>
+      <div className="bg-white dark:bg-neutral-950 rounded-3xl border border-gray-100 dark:border-white/5 overflow-hidden shadow-2xl shadow-gray-200/50">
+        <div className="p-6 border-b border-gray-100 dark:border-white/5 flex justify-between items-center">
+            <h3 className="text-lg font-black font-heading uppercase tracking-widest text-gray-400 ">Inventory Master List</h3>
             <Badge className="bg-orange-50 text-orange-600 border-orange-100 font-black">{items.length} TOTAL ITEMS</Badge>
         </div>
         <div className="overflow-x-auto">
@@ -78,7 +78,7 @@ export default async function AdminInventoryPage() {
                        </div>
                     </TableCell>
                     <TableCell className="px-6 py-5">
-                       <div className="font-black text-gray-900 dark:text-white text-lg font-heading italic line-clamp-1">{item.name}</div>
+                       <div className="font-black text-gray-900 dark:text-white text-lg font-heading  line-clamp-1">{item.name}</div>
                        <div className="text-[10px] font-black text-gray-400 uppercase tracking-widest mt-1">UUID: {item.id.slice(0, 8)}</div>
                     </TableCell>
                     <TableCell className="px-6 py-5">

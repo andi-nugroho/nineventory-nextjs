@@ -1,83 +1,85 @@
-# NINEVENTORY - Smart Inventory Management System (Next.js Edition)
+<div align="center">
+  <img src="public/favicon.svg" alt="NINEVENTORY Logo" width="80" height="80" />
 
-**NINEVENTORY** is a modern, comprehensive inventory management system migrated from PHP to **Next.js 15 & PostgreSQL**. It is designed to streamline asset tracking, manage equipment loan requests, and facilitate administrative workflows with a premium, resource-injection aesthetic.
+# NINEVENTORY
 
-![NINEVENTORY Preview](public/assets/images/og-image.png)
+Premium, high-performance office equipment loan management system built for speed and visual excellence.
+<br />
+A complete ecosystem for tracking equipment, managing loan requests, and analyzing utilization with a pitch-black premium aesthetic.
 
-## 🚀 Key Features
+[![Build Status](https://img.shields.io/github/actions/workflow/status/andi-nugroho/nineventory-nextjs/ci.yml?style=for-the-badge&logo=github)](https://github.com/andi-nugroho/nineventory-nextjs)
+[![Next.js](https://img.shields.io/badge/Next.js_16-black?style=for-the-badge&logo=next.js)](https://nextjs.org)
+[![Tailwind v4](https://img.shields.io/badge/Tailwind_CSS_v4-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white)](https://tailwindcss.com)
 
-### 📦 Inventory & Loan Management
--   **Master-Detail Loan System**: Users can request **multiple items** in a single loan transaction with a reactive shopping cart.
--   **Real-time Stock Tracking**: Automatic stock deduction upon approval and restoration upon return, powered by PostgreSQL transactions.
--   **Approval Workflow**: Admins can review, approve, or reject loan requests with a dedicated administrative dashboard.
--   **User History**: Comprehensive log of current and past loans for every user with real-time status updates.
--   **Resource Injection UI**: A premium, high-contrast design system featuring HSL-balanced colors and smooth Framer Motion animations.
+</div>
 
-### 🤖 AI Chatbot Assistant
--   **Smart Context Awareness**: The chatbot understands the inventory context and user's loan history using the AI SDK.
--   **Stock Recommendations**: Automatically suggests **related items** if a requested item is out of stock.
--   **Natural Language Processing**: Powered by **Cohere** for human-like interactions in a native sidebar widget.
+![NINEVENTORY Interface](/public/assets/images/og-image.png)
 
-### 📊 Reporting & Administration
--   **Intelligence Dashboard**: Real-time analytics on demand velocity, low stock alerts, and top borrowers.
--   **Audit Protocol**: A full audit trail of all transactions with strict data integrity.
--   **Print-Ready Proofs**: Generate professional, print-optimized loan proofs (Surat Jalan) directly from the browser.
--   **PostgreSQL Infrastructure**: High-performance data storage with Prisma ORM for type-safe queries.
+- **Live System**: [nineventory.internal](https://nineventory.internal)
+- **Documentation**: [docs/INTRODUCTION.md](docs/INTRODUCTION.md)
 
-## 🛠️ Tech Stack
+## Why NINEVENTORY
 
-### Core
--   **Framework**: [Next.js 15+](https://nextjs.org) (App Router)
--   **Language**: [TypeScript](https://www.typescriptlang.org/)
--   **Database**: [PostgreSQL](https://www.postgresql.org/) (via Prisma ORM)
--   **Auth**: [NextAuth.js v5](https://authjs.dev/)
+- **Pitch-Black Premium UI**: Deep black aesthetics with orange accents for a high-contrast, modern professional look.
+- **Office Equipment Loan Focus**: Specialized logic for administrative approval and equipment lifecycle tracking.
+- **Fast & Responsive**: Built on Next.js 16 and React 19 for industry-leading performance and smooth transitions.
+- **Real-time Analytics**: Built-in reporting with visual charts for equipment utilization and loan frequency.
+- **Custom Scroll Experience**: Integrated premium scroll indicators and route-based progress bars.
 
-### UI & Styling
--   **Styling**: [Tailwind CSS v4](https://tailwindcss.com)
--   **Components**: [Shadcn UI](https://ui.shadcn.com/)
--   **Animations**: [Framer Motion](https://www.framer.com/motion/)
--   **Icons**: [Lucide React](https://lucide.dev)
+## Tech Stack
 
-### AI & Data
--   **AI Integration**: [Vercel AI SDK](https://sdk.vercel.ai/)
--   **LLM Provider**: [Cohere](https://cohere.com/)
--   **Validation**: [Zod](https://zod.dev/)
+- **Framework**: Next.js 16 (App Router) + React 19 + TypeScript
+- **Styling**: Tailwind CSS v4 + Vanilla CSS + Framer Motion
+- **Database**: Prisma ORM + PostgreSQL
+- **Auth**: NextAuth.js v5 (auth.js)
+- **State Management**: Zustand
+- **Icons**: Lucide React
 
-## ⚙️ Installation & Setup
+## Local Development
 
-1.  **Clone the Repository**
-    ```bash
-    git clone https://github.com/andi-nugroho/nineventory-nextjs.git
-    cd nineventory-nextjs
-    ```
+### Prerequisites
 
-2.  **Install Dependencies**
-    ```bash
-    npm install
-    ```
+- Node.js 20+
+- pnpm 10+
 
-3.  **Environment Variables**
-    Copy `.env.example` to `.env` and fill in your credentials:
-    ```env
-    DATABASE_URL="postgresql://user:pass@host:port/db?schema=public"
-    AUTH_SECRET="your_nextauth_secret"
-    COHERE_API_KEY="your_cohere_api_key"
-    ```
+### Install
 
-4.  **Database Migration**
-    ```bash
-    npx prisma db push
-    npx prisma db seed
-    ```
+```bash
+pnpm install
+```
 
-5.  **Run Development Server**
-    ```bash
-    npm run dev
-    ```
+### Start development server
 
-6.  **Access**
-    -   Open `http://localhost:3000` in your browser.
-    -   Credentials: Refer to [akun.md](./akun.md) for sample accounts.
+```bash
+pnpm dev
+```
 
-## 📄 License
-This project is open-source and available under the [MIT License](LICENSE).
+Open [http://localhost:3000](http://localhost:3000).
+
+## Scripts
+
+- `pnpm dev`: Start development server
+- `pnpm build`: Run production build
+- `pnpm start`: Start production server
+- `pnpm lint`: Run ESLint checks
+- `pnpm postinstall`: Generate Prisma client
+
+## Architecture Overview
+
+- `src/app/(dashboard)`: User-facing loan management and inventory browsing.
+- `src/app/(admin)`: Administrative dashboard, user management, and detailed reports.
+- `src/app/api`: Serverless API routes for loans, inventory, and analytics.
+- `src/components/layout`: Global UI components including sticky headers and custom sidebar.
+- `src/components/providers`: App-level providers for Auth, Progress Bar, and Session management.
+
+## Deployment
+
+Optimized for deployment on Vercel or any Node.js environment supporting Next.js 16. Includes pre-configured CI pipeline for automated testing.
+
+## Contributing
+
+We welcome contributions to the NINEVENTORY core system. Please read our [CONTRIBUTING.md](CONTRIBUTING.md) for details.
+
+## License
+
+MIT © 2026 Andi Nugroho.

@@ -14,8 +14,8 @@ export default async function NewLoanPage() {
   return (
     <div className="space-y-10 max-w-7xl mx-auto pb-20">
       <div className="space-y-1">
-        <h1 className="text-3xl font-black font-heading tracking-tight italic text-gray-900 dark:text-white uppercase">Initiate Allocation Protocol</h1>
-        <p className="text-gray-500 dark:text-gray-400 font-medium">Synchronizing with central database for asset deployment.</p>
+        <h1 className="text-3xl font-black font-heading tracking-tight text-gray-900 dark:text-white uppercase transition-colors">New Loan Request</h1>
+        <p className="text-gray-500 dark:text-gray-400 font-medium">Select equipment from the list below to create a new loan request.</p>
       </div>
 
       <LoanRequestForm initialItems={inventory.map(item => ({

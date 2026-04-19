@@ -116,10 +116,10 @@ export default function NewInventoryPage() {
     <div className="max-w-4xl mx-auto space-y-10 pb-20">
       <div className="flex items-center justify-between">
         <div className="space-y-1">
-          <Link href="/admin/inventory" className="flex items-center gap-2 text-gray-400 hover:text-orange-500 transition-colors text-[10px] font-black uppercase tracking-widest italic mb-2">
+          <Link href="/admin/inventory" className="flex items-center gap-2 text-gray-400 hover:text-orange-500 transition-colors text-[10px] font-black uppercase tracking-widest  mb-2">
             <ArrowLeft className="w-3 h-3" /> Back to Matrix
           </Link>
-          <h1 className="text-3xl font-black font-heading tracking-tight italic text-gray-900 dark:text-white uppercase flex items-center gap-3">
+          <h1 className="text-3xl font-black font-heading tracking-tight  text-gray-900 dark:text-white uppercase flex items-center gap-3">
              <Plus className="w-8 h-8 text-orange-500" />
              Register Asset
           </h1>
@@ -129,25 +129,25 @@ export default function NewInventoryPage() {
       
       <form onSubmit={handleSubmit} className="grid grid-cols-1 lg:grid-cols-3 gap-10">
         <div className="lg:col-span-2 space-y-8">
-           <div className="bg-white dark:bg-gray-800 rounded-[2.5rem] border border-gray-100 dark:border-gray-700 shadow-2xl shadow-gray-200/50 p-8 space-y-8">
+           <div className="bg-white dark:bg-neutral-950 rounded-[2.5rem] border border-gray-100 dark:border-white/5 shadow-2xl shadow-gray-200/50 p-8 space-y-8">
               <div className="space-y-6">
                  <div className="grid sm:grid-cols-2 gap-6">
                     <div className="space-y-2">
-                       <Label className="text-[10px] font-black uppercase tracking-widest text-gray-400 italic px-1">Asset Identity</Label>
+                       <Label className="text-[10px] font-black uppercase tracking-widest text-gray-400  px-1">Asset Identity</Label>
                        <Input 
                          required 
                          placeholder="e.g. NVIDIA RTX 4090 v2"
-                         className="h-12 bg-gray-50/50 dark:bg-gray-900 border-gray-100 dark:border-gray-700 rounded-xl font-bold focus:ring-[#FF6626]"
+                         className="h-12 bg-gray-50/50 dark:bg-black border-gray-100 dark:border-white/5 rounded-xl font-bold focus:ring-[#FF6626]"
                          value={formData.name} 
                          onChange={e => setFormData({...formData, name: e.target.value})} 
                        />
                     </div>
                     <div className="space-y-2">
-                       <Label className="text-[10px] font-black uppercase tracking-widest text-gray-400 italic px-1">Classification Category</Label>
+                       <Label className="text-[10px] font-black uppercase tracking-widest text-gray-400  px-1">Classification Category</Label>
                        <Input 
                          required 
                          placeholder="e.g. Processing Units"
-                         className="h-12 bg-gray-50/50 dark:bg-gray-900 border-gray-100 dark:border-gray-700 rounded-xl font-bold focus:ring-[#FF6626]"
+                         className="h-12 bg-gray-50/50 dark:bg-black border-gray-100 dark:border-white/5 rounded-xl font-bold focus:ring-[#FF6626]"
                          value={formData.category} 
                          onChange={e => setFormData({...formData, category: e.target.value})} 
                        />
@@ -156,12 +156,12 @@ export default function NewInventoryPage() {
 
                  <div className="grid sm:grid-cols-3 gap-6">
                     <div className="space-y-2">
-                       <Label className="text-[10px] font-black uppercase tracking-widest text-gray-400 italic px-1">Total Stock</Label>
+                       <Label className="text-[10px] font-black uppercase tracking-widest text-gray-400  px-1">Total Stock</Label>
                        <Input 
                          type="number" 
                          min="0" 
                          required 
-                         className="h-12 bg-gray-50/50 dark:bg-gray-900 border-gray-100 dark:border-gray-700 rounded-xl font-black italic focus:ring-[#FF6626]"
+                         className="h-12 bg-gray-50/50 dark:bg-black border-gray-100 dark:border-white/5 rounded-xl font-black  focus:ring-[#FF6626]"
                          value={formData.stockTotal} 
                          onChange={e => {
                             const val = e.target.value;
@@ -170,12 +170,12 @@ export default function NewInventoryPage() {
                        />
                     </div>
                     <div className="space-y-2">
-                       <Label className="text-[10px] font-black uppercase tracking-widest text-gray-400 italic px-1">Kondisi Asset</Label>
+                       <Label className="text-[10px] font-black uppercase tracking-widest text-gray-400  px-1">Kondisi Asset</Label>
                        <Select value={formData.kondisi} onValueChange={(v: string | null) => setFormData({...formData, kondisi: v || "BAIK"})}>
-                          <SelectTrigger className="h-12 bg-gray-50/50 dark:bg-gray-900 border-gray-100 dark:border-gray-700 rounded-xl font-black italic">
+                          <SelectTrigger className="h-12 bg-gray-50/50 dark:bg-black border-gray-100 dark:border-white/5 rounded-xl font-black ">
                              <SelectValue />
                           </SelectTrigger>
-                          <SelectContent className="rounded-xl border-gray-100 font-black italic">
+                          <SelectContent className="rounded-xl border-gray-100 font-black ">
                              <SelectItem value="BAIK">Pristine (Baik)</SelectItem>
                              <SelectItem value="RUSAK_RINGAN">Compromised (Rusak Ringan)</SelectItem>
                              <SelectItem value="RUSAK_BERAT">Critically Damaged</SelectItem>
@@ -183,11 +183,11 @@ export default function NewInventoryPage() {
                        </Select>
                     </div>
                     <div className="space-y-2">
-                       <Label className="text-[10px] font-black uppercase tracking-widest text-gray-400 italic px-1">Deploy Location</Label>
+                       <Label className="text-[10px] font-black uppercase tracking-widest text-gray-400  px-1">Deploy Location</Label>
                        <Input 
                          required 
                          placeholder="e.g. Sector-A2"
-                         className="h-12 bg-gray-50/50 dark:bg-gray-900 border-gray-100 dark:border-gray-700 rounded-xl font-bold focus:ring-[#FF6626]"
+                         className="h-12 bg-gray-50/50 dark:bg-black border-gray-100 dark:border-white/5 rounded-xl font-bold focus:ring-[#FF6626]"
                          value={formData.location} 
                          onChange={e => setFormData({...formData, location: e.target.value})} 
                        />
@@ -195,11 +195,11 @@ export default function NewInventoryPage() {
                  </div>
 
                  <div className="space-y-2">
-                    <Label className="text-[10px] font-black uppercase tracking-widest text-gray-400 italic px-1">Description Logic</Label>
+                    <Label className="text-[10px] font-black uppercase tracking-widest text-gray-400  px-1">Description Logic</Label>
                     <Textarea 
                       rows={4} 
                       placeholder="Detailed asset specifications and technical parameters..."
-                      className="bg-gray-50/50 dark:bg-gray-900 border-gray-100 dark:border-gray-700 rounded-2xl font-medium focus:ring-[#FF6626]"
+                      className="bg-gray-50/50 dark:bg-black border-gray-100 dark:border-white/5 rounded-2xl font-medium focus:ring-[#FF6626]"
                       value={formData.description} 
                       onChange={e => setFormData({...formData, description: e.target.value})} 
                     />
@@ -209,8 +209,8 @@ export default function NewInventoryPage() {
         </div>
 
         <div className="space-y-8">
-           <div className="bg-white dark:bg-gray-800 rounded-[2.5rem] border border-gray-100 dark:border-gray-700 shadow-2xl shadow-gray-200/50 p-8 space-y-6">
-              <h3 className="text-[10px] font-black uppercase tracking-widest text-gray-400 italic px-1 flex items-center gap-2">
+           <div className="bg-white dark:bg-neutral-950 rounded-[2.5rem] border border-gray-100 dark:border-white/5 shadow-2xl shadow-gray-200/50 p-8 space-y-6">
+              <h3 className="text-[10px] font-black uppercase tracking-widest text-gray-400  px-1 flex items-center gap-2">
                  <Activity className="w-3 h-3 text-orange-500" />
                  Visual Signature
               </h3>
@@ -228,11 +228,11 @@ export default function NewInventoryPage() {
                     </button>
                   </div>
                 ) : (
-                  <div className="border-2 border-dashed border-gray-100 dark:border-gray-700 rounded-[2rem] p-10 text-center hover:bg-gray-50/50 dark:hover:bg-gray-900 transition-all cursor-pointer relative group">
+                  <div className="border-2 border-dashed border-gray-100 dark:border-white/5 rounded-[2rem] p-10 text-center hover:bg-gray-50/50 dark:hover:bg-gray-900 transition-all cursor-pointer relative group">
                     <input type="file" accept="image/*" onChange={handleImageChange} className="absolute inset-0 w-full h-full opacity-0 cursor-pointer" />
                     <div className="space-y-3">
                        <Upload className="w-10 h-10 mx-auto text-gray-200 group-hover:text-orange-500 transition-colors" />
-                       <p className="text-[10px] font-black text-gray-400 uppercase tracking-widest italic group-hover:text-gray-600 transition-colors">Inject Image Node</p>
+                       <p className="text-[10px] font-black text-gray-400 uppercase tracking-widest  group-hover:text-gray-600 transition-colors">Inject Image Node</p>
                     </div>
                   </div>
                 )}
@@ -241,20 +241,20 @@ export default function NewInventoryPage() {
 
            <div className="bg-[#FF6626] rounded-[2rem] p-8 shadow-2xl shadow-orange-500/30 text-white space-y-6">
               <div className="space-y-2">
-                 <Label className="text-[10px] font-black uppercase tracking-widest text-white/50 italic px-1">Critical Threshold</Label>
+                 <Label className="text-[10px] font-black uppercase tracking-widest text-white/50  px-1">Critical Threshold</Label>
                  <Input 
                    type="number" 
                    min="0" 
                    required 
-                   className="h-12 bg-white/10 border-white/20 text-white placeholder:text-white/30 rounded-xl font-black italic focus:ring-white"
+                   className="h-12 bg-white/10 border-white/20 text-white placeholder:text-white/30 rounded-xl font-black  focus:ring-white"
                    value={formData.lowStockThreshold} 
                    onChange={e => setFormData({...formData, lowStockThreshold: e.target.value})} 
                  />
-                 <p className="text-[9px] font-bold text-white/40 uppercase italic px-1">Trigger system alert when stock drops below this value</p>
+                 <p className="text-[9px] font-bold text-white/40 uppercase  px-1">Trigger system alert when stock drops below this value</p>
               </div>
 
               <div className="pt-2">
-                 {error && <div className="text-white bg-red-500/50 p-3 rounded-xl text-xs font-bold italic mb-4 border border-red-500/20">Protocol Error: {error}</div>}
+                 {error && <div className="text-white bg-red-500/50 p-3 rounded-xl text-xs font-bold  mb-4 border border-red-500/20">Protocol Error: {error}</div>}
                  
                  <Button 
                    type="submit" 

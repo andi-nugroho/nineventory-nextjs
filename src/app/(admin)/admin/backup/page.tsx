@@ -30,25 +30,25 @@ export default async function BackupPage() {
   return (
     <div className="space-y-10 max-w-5xl mx-auto pb-20">
       <div className="space-y-1">
-        <h1 className="text-3xl font-black font-heading tracking-tight italic text-gray-900">Backup Infrastructure</h1>
+        <h1 className="text-3xl font-black font-heading tracking-tight  text-gray-900">Backup Infrastructure</h1>
         <p className="text-gray-500 font-medium">Redundancy protocols and recovery state management.</p>
       </div>
 
       {/* Backup Primary Action */}
-      <div className="bg-white dark:bg-gray-800 rounded-[2.5rem] border border-gray-100 dark:border-gray-700 overflow-hidden shadow-2xl shadow-gray-200/50">
-        <div className="p-10 border-b border-gray-100 dark:border-gray-700 flex flex-col md:flex-row md:items-center md:justify-between gap-8">
+      <div className="bg-white dark:bg-neutral-950 rounded-[2.5rem] border border-gray-100 dark:border-white/5 overflow-hidden shadow-2xl shadow-gray-200/50">
+        <div className="p-10 border-b border-gray-100 dark:border-white/5 flex flex-col md:flex-row md:items-center md:justify-between gap-8">
             <div className="space-y-2">
                 <div className="flex items-center gap-3">
                    <div className="p-2 bg-orange-50 rounded-lg">
                       <Database className="w-6 h-6 text-orange-600" />
                    </div>
-                   <h3 className="text-xl font-black font-heading italic tracking-tighter text-gray-900">Secure Vault Backup</h3>
+                   <h3 className="text-xl font-black font-heading  tracking-tighter text-gray-900">Secure Vault Backup</h3>
                 </div>
                 <p className="text-sm text-gray-500 font-medium max-w-md">
                     Initiate an immediate snapshot of the operational database. All relations and logs will be preserved in a secure SQL manifest.
                 </p>
             </div>
-            <Button className="h-14 px-8 bg-gradient-to-r from-[#FF6626] to-red-600 hover:from-[#E55B22] hover:to-red-700 text-white rounded-2xl shadow-xl shadow-orange-500/30 transition-all font-black uppercase tracking-widest text-xs gap-3 italic">
+            <Button className="h-14 px-8 bg-gradient-to-r from-[#FF6626] to-red-600 hover:from-[#E55B22] hover:to-red-700 text-white rounded-2xl shadow-xl shadow-orange-500/30 transition-all font-black uppercase tracking-widest text-xs gap-3 ">
                 <Save className="w-5 h-5" /> Execute Backup
             </Button>
         </div>
@@ -59,7 +59,7 @@ export default async function BackupPage() {
                     <Info className="w-5 h-5 text-blue-600" />
                 </div>
                 <div className="space-y-1">
-                    <p className="text-sm font-black uppercase tracking-widest text-blue-700 italic">Backup manifest rules</p>
+                    <p className="text-sm font-black uppercase tracking-widest text-blue-700 ">Backup manifest rules</p>
                     <ul className="text-sm text-blue-600/80 font-bold grid md:grid-cols-3 gap-4">
                         <li className="flex items-center gap-2">• SQL Format Standard</li>
                         <li className="flex items-center gap-2">• Timestamped Encrypt</li>
@@ -71,11 +71,11 @@ export default async function BackupPage() {
       </div>
 
       {/* Backup Registry */}
-      <div className="bg-white dark:bg-gray-800 rounded-[2.5rem] border border-gray-100 dark:border-gray-700 overflow-hidden shadow-2xl shadow-gray-200/50">
-        <div className="p-8 border-b border-gray-100 dark:border-gray-700 flex justify-between items-center">
+      <div className="bg-white dark:bg-neutral-950 rounded-[2.5rem] border border-gray-100 dark:border-white/5 overflow-hidden shadow-2xl shadow-gray-200/50">
+        <div className="p-8 border-b border-gray-100 dark:border-white/5 flex justify-between items-center">
             <div className="flex items-center gap-3">
                <Archive className="w-5 h-5 text-gray-400" />
-               <h3 className="text-sm font-black font-heading uppercase tracking-widest text-gray-400 italic">Backup Repository</h3>
+               <h3 className="text-sm font-black font-heading uppercase tracking-widest text-gray-400 ">Backup Repository</h3>
             </div>
             <Badge className="bg-gray-50 text-gray-400 border-gray-100 font-black">{backups.length} ARCHIVES</Badge>
         </div>

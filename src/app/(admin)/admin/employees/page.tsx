@@ -36,16 +36,16 @@ export default async function EmployeesPage() {
     <div className="space-y-10 max-w-7xl mx-auto pb-20">
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
         <div className="space-y-1">
-          <h1 className="text-3xl font-black font-heading tracking-tight italic text-gray-900">Operative Registry</h1>
+          <h1 className="text-3xl font-black font-heading tracking-tight  text-gray-900">Operative Registry</h1>
           <p className="text-gray-500 font-medium">Management of personnel and operational authorization levels.</p>
         </div>
-        <Button className="h-12 px-6 bg-gray-900 hover:bg-black text-white rounded-2xl shadow-xl transition-all font-black uppercase tracking-widest text-[10px] gap-2 italic">
+        <Button className="h-12 px-6 bg-gray-900 hover:bg-black text-white rounded-2xl shadow-xl transition-all font-black uppercase tracking-widest text-[10px] gap-2 ">
            <UserPlus className="w-4 h-4" /> Recruit Operative
         </Button>
       </div>
 
       {/* Filter & Search Bar */}
-      <div className="bg-white dark:bg-gray-800 rounded-[2rem] border border-gray-100 dark:border-gray-700 p-4 shadow-xl shadow-gray-200/50 flex flex-col md:flex-row gap-4">
+      <div className="bg-white dark:bg-neutral-950 rounded-[2rem] border border-gray-100 dark:border-white/5 p-4 shadow-xl shadow-gray-200/50 flex flex-col md:flex-row gap-4">
           <div className="relative flex-1 group">
              <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400 group-focus-within:text-orange-500 transition-colors" />
              <Input 
@@ -58,10 +58,10 @@ export default async function EmployeesPage() {
           </Button>
       </div>
 
-      <div className="bg-white dark:bg-gray-800 rounded-[2.5rem] border border-gray-100 dark:border-gray-700 overflow-hidden shadow-2xl shadow-gray-200/50 uppercase">
-        <div className="p-8 border-b border-gray-100 dark:border-gray-700 flex justify-between items-center">
-            <h3 className="text-sm font-black font-heading uppercase tracking-widest text-gray-400 italic">Personnel Manifest</h3>
-            <Badge className="bg-orange-50 text-orange-600 border-orange-100 font-black tracking-widest text-[10px] uppercase italic">{employees.length} Active Profiles</Badge>
+      <div className="bg-white dark:bg-neutral-950 rounded-[2.5rem] border border-gray-100 dark:border-white/5 overflow-hidden shadow-2xl shadow-gray-200/50 uppercase">
+        <div className="p-8 border-b border-gray-100 dark:border-white/5 flex justify-between items-center">
+            <h3 className="text-sm font-black font-heading uppercase tracking-widest text-gray-400 ">Personnel Manifest</h3>
+            <Badge className="bg-orange-50 text-orange-600 border-orange-100 font-black tracking-widest text-[10px] uppercase ">{employees.length} Active Profiles</Badge>
         </div>
         
         <div className="overflow-x-auto">
@@ -70,7 +70,7 @@ export default async function EmployeesPage() {
                 <div className="w-20 h-20 bg-gray-50 rounded-full flex items-center justify-center mx-auto opacity-20">
                     <Users className="w-10 h-10 text-gray-400" />
                 </div>
-                <p className="text-gray-400 font-black uppercase tracking-widest text-xs italic">No personnel records found in the database</p>
+                <p className="text-gray-400 font-black uppercase tracking-widest text-xs ">No personnel records found in the database</p>
             </div>
           ) : (
             <Table>
@@ -88,11 +88,11 @@ export default async function EmployeesPage() {
                   <TableRow key={emp.id} className="border-none hover:bg-gray-50 transition-colors group">
                     <TableCell className="px-8 py-6">
                         <div className="flex items-center gap-4">
-                            <div className="w-12 h-12 rounded-2xl bg-gray-50 border border-gray-100 flex items-center justify-center font-black text-gray-400 text-xl font-heading italic uppercase group-hover:bg-white group-hover:shadow-lg transition-all duration-300">
+                            <div className="w-12 h-12 rounded-2xl bg-gray-50 border border-gray-100 flex items-center justify-center font-black text-gray-400 text-xl font-heading  uppercase group-hover:bg-white group-hover:shadow-lg transition-all duration-300">
                                 {emp.fullName[0]}
                             </div>
                             <div>
-                                <div className="font-black text-gray-900 group-hover:text-black text-sm uppercase italic tracking-tighter">{emp.fullName}</div>
+                                <div className="font-black text-gray-900 group-hover:text-black text-sm uppercase  tracking-tighter">{emp.fullName}</div>
                                 <div className="flex items-center gap-1.5 text-[10px] font-black text-gray-400 uppercase tracking-widest">
                                    <Building2 className="w-3 h-3 text-orange-500/50" /> {emp.department || "UNASSIGNED"}
                                 </div>
@@ -121,11 +121,11 @@ export default async function EmployeesPage() {
                     </TableCell>
                     <TableCell className="px-8 py-6">
                         {emp.user ? (
-                           <Badge className="bg-blue-50 text-blue-600 border-blue-100 font-black text-[9px] uppercase tracking-widest px-3 py-1.5 rounded-lg flex items-center gap-1.5 w-fit italic">
+                           <Badge className="bg-blue-50 text-blue-600 border-blue-100 font-black text-[9px] uppercase tracking-widest px-3 py-1.5 rounded-lg flex items-center gap-1.5 w-fit ">
                               <UserCheck className="w-3 h-3" /> {emp.user.name}
                            </Badge>
                         ) : (
-                           <span className="text-gray-300 font-bold italic opacity-50">NODE DISCONNECTED</span>
+                           <span className="text-gray-300 font-bold  opacity-50">NODE DISCONNECTED</span>
                         )}
                     </TableCell>
                     <TableCell className="px-8 py-6 text-right">

@@ -4,14 +4,14 @@ import { notFound, redirect } from "next/navigation";
 import { PrinterButton } from "./PrinterButton";
 
 interface PrintLoanPageProps {
-  params: {
+  params: Promise<{
     id: string;
-  };
+  }>;
 }
 
 // Simple native date formatter
 function formatDate(date: Date) {
-  return new Intl.DateTimeFormat('id-ID', {
+  return new Intl.DateTimeFormat('en-US', {
     day: '2-digit',
     month: 'long',
     year: 'numeric'
@@ -19,13 +19,14 @@ function formatDate(date: Date) {
 }
 
 export default async function PrintLoanPage({ params }: PrintLoanPageProps) {
+  const { id } = await params;
   const session = await auth();
   if (!session?.user?.id) {
     redirect("/login");
   }
 
   const loan = await prisma.loan.findUnique({
-    where: { id: params.id },
+    where: { id },
     include: {
       user: true,
       loanDetails: {
@@ -68,7 +69,7 @@ export default async function PrintLoanPage({ params }: PrintLoanPageProps) {
             <p className="text-sm">Tel: (021) 555-0199 | Email: admin@nineventory.com</p>
           </div>
           <div className="ml-auto text-right">
-            <h2 className="text-xl font-bold uppercase">Bukti Peminjaman</h2>
+            <h2 className="text-xl font-bold uppercase">Loan Receipt</h2>
             <p className="text-sm font-mono tracking-tighter uppercase font-bold">{loan.kodePeminjaman || `REQ-${loan.id.slice(0, 8)}`}</p>
           </div>
         </div>
@@ -76,16 +77,16 @@ export default async function PrintLoanPage({ params }: PrintLoanPageProps) {
         {/* Info Grid */}
         <div className="grid grid-cols-2 gap-8 mb-8 text-sm">
           <div>
-            <h3 className="font-bold border-b border-gray-300 mb-2 pb-1 uppercase text-xs text-gray-500">Peminjam</h3>
+            <h3 className="font-bold border-b border-gray-300 mb-2 pb-1 uppercase text-xs text-gray-500">Borrower</h3>
             <p className="font-bold text-lg">{loan.user.name}</p>
             <p>{loan.user.email}</p>
-            {loan.user.username && <p className="text-xs text-gray-400 italic">@{loan.user.username}</p>}
+            {loan.user.username && <p className="text-xs text-gray-400 ">@{loan.user.username}</p>}
           </div>
           <div className="text-right">
-            <h3 className="font-bold border-b border-gray-300 mb-2 pb-1 uppercase text-xs text-gray-500">Detail Waktu</h3>
-            <p>Tanggal Pinjam: <span className="font-semibold">{formatDate(loan.tanggalPinjam || loan.createdAt)}</span></p>
+            <h3 className="font-bold border-b border-gray-300 mb-2 pb-1 uppercase text-xs text-gray-500">Time Details</h3>
+            <p>Loan Date: <span className="font-semibold">{formatDate(loan.tanggalPinjam || loan.createdAt)}</span></p>
             {loan.tanggalKembaliRencana && (
-              <p>Rencana Kembali: <span className="font-semibold">{formatDate(loan.tanggalKembaliRencana)}</span></p>
+              <p>Due Date: <span className="font-semibold">{formatDate(loan.tanggalKembaliRencana)}</span></p>
             )}
             <p className="mt-2 text-[11px]">Status: <span className="uppercase font-bold border px-1 border-gray-800">{loan.status}</span></p>
           </div>
@@ -93,14 +94,14 @@ export default async function PrintLoanPage({ params }: PrintLoanPageProps) {
 
         {/* Table */}
         <div className="mb-8">
-          <h3 className="font-bold uppercase text-xs text-gray-500 mb-2">Daftar Barang</h3>
+          <h3 className="font-bold uppercase text-xs text-gray-500 mb-2">Equipment List</h3>
           <table className="w-full border-collapse border border-gray-800 text-sm">
             <thead>
               <tr className="bg-gray-100 border-b border-gray-800">
                 <th className="border-r border-gray-800 px-3 py-2 text-left w-12">No</th>
-                <th className="border-r border-gray-800 px-3 py-2 text-left">Nama Barang</th>
-                <th className="border-r border-gray-800 px-3 py-2 text-center w-24">Jumlah</th>
-                <th className="px-3 py-2 text-left">Kondisi Saat Pinjam</th>
+                <th className="border-r border-gray-800 px-3 py-2 text-left">Item Name</th>
+                <th className="border-r border-gray-800 px-3 py-2 text-center w-24">Qty</th>
+                <th className="px-3 py-2 text-left">Loan Condition</th>
               </tr>
             </thead>
             <tbody>
@@ -112,7 +113,7 @@ export default async function PrintLoanPage({ params }: PrintLoanPageProps) {
                     <span className="text-[11px] text-gray-500">{item.inventory.category}</span>
                   </td>
                   <td className="border-r border-gray-800 px-3 py-2 text-center">{item.quantity}</td>
-                  <td className="px-3 py-2 text-gray-500 italic uppercase text-[11px]">{item.inventory.kondisi.replace('_', ' ')}</td>
+                  <td className="px-3 py-2 text-gray-500  uppercase text-[11px]">{item.inventory.kondisi.replace('_', ' ')}</td>
                 </tr>
               ))}
             </tbody>
@@ -120,22 +121,22 @@ export default async function PrintLoanPage({ params }: PrintLoanPageProps) {
         </div>
 
         {/* Notes */}
-        <div className="mb-12 text-sm italic text-gray-500 border p-4 bg-gray-50/50">
-          <strong>Catatan:</strong><br />
+        <div className="mb-12 text-sm  text-gray-500 border p-4 bg-gray-50/50">
+          <strong>Notes:</strong><br />
           {loan.notes || "-"}
           <br /><br />
-          * Harap menjaga barang dengan baik. Kerusakan atau kehilangan menjadi tanggung jawab peminjam.
+          * Please maintain the equipment properly. Any damage or loss is the responsibility of the borrower.
         </div>
 
         {/* Signatures */}
         <div className="grid grid-cols-3 gap-8 text-center text-sm mt-12">
           <div>
-            <p className="mb-20">Peminjam,</p>
+            <p className="mb-20">Borrower,</p>
             <p className="font-bold border-t border-dashed border-gray-400 pt-2 uppercase">{loan.user.name}</p>
           </div>
           <div></div>
           <div>
-            <p className="mb-20">Menyetujui (Admin),</p>
+            <p className="mb-20">Approved by (Admin),</p>
             <p className="font-bold border-t border-dashed border-gray-400 pt-2">Admin NINEVENTORY</p>
           </div>
         </div>
