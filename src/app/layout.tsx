@@ -1,6 +1,7 @@
 import { DM_Sans, Instrument_Serif } from "next/font/google";
 import "./globals.css";
 import { SessionProvider } from "@/components/providers/SessionProvider";
+import { Suspense } from "react";
 
 const dmSans = DM_Sans({ subsets: ["latin"], variable: "--font-sans" });
 const instrumentSerif = Instrument_Serif({ 
@@ -30,9 +31,11 @@ export default function RootLayout({
     <html lang="en" data-scroll-behavior="smooth" suppressHydrationWarning>
       <body className={`${dmSans.variable} ${instrumentSerif.variable} font-sans antialiased bg-white dark:bg-neutral-950 text-slate-900 dark:text-neutral-50 transition-colors duration-300`}>
           <SessionProvider>
-            <AppProgressBarProvider>
-              {children}
-            </AppProgressBarProvider>
+            <Suspense fallback={null}>
+              <AppProgressBarProvider>
+                {children}
+              </AppProgressBarProvider>
+            </Suspense>
           </SessionProvider>
       </body>
     </html>
