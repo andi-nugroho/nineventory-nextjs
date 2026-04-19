@@ -64,14 +64,12 @@ const SuratJalanDoc = ({ loan }: { loan: Loan }) => (
 );
 
 export function SuratJalanButton({ loan }: { loan: Loan }) {
-  // @ts-ignore - Ignore type as component matches logic
   return (
     <PDFDownloadLink
       document={<SuratJalanDoc loan={loan} />}
       fileName={`surat-jalan-${loan.id}.pdf`}
       className="inline-flex items-center gap-2 rounded-md bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700 transition"
     >
-      {/* @ts-ignore */}
       {({ loading }) => (loading ? "Menyiapkan PDF..." : "Download Surat Jalan")}
     </PDFDownloadLink>
   );

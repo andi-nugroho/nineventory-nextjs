@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, useRef } from "react";
+import { useEffect, useState, useRef, useCallback } from "react";
 import { usePathname, useSearchParams } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 
@@ -17,10 +17,38 @@ export function AppProgressBarProvider({ children }: { children: React.ReactNode
     return () => { isMounted.current = false; };
   }, []);
 
+  const finishLoading = useCallback(() => {
+    if (timerRef.current) clearInterval(timerRef.current);
+    if (isMounted.current) {
+        setProgress(100);
+        setTimeout(() => {
+          if (isMounted.current) {
+            setLoading(false);
+            setProgress(0);
+          }
+        }, 400);
+    }
+  }, []);
+
+  const startLoading = useCallback(() => {
+    if (timerRef.current) clearInterval(timerRef.current);
+    if (isMounted.current) {
+        setLoading(true);
+        setProgress(10);
+    }
+
+    timerRef.current = setInterval(() => {
+      setProgress(prev => {
+        if (prev >= 90) return 90; // Stall at 90%
+        return prev + (90 - prev) * 0.1; // Slow down as it approaches 90
+      });
+    }, 200);
+  }, []);
+
   // Stop loading when pathname or params change
   useEffect(() => {
     finishLoading();
-  }, [pathname, searchParams]);
+  }, [pathname, searchParams, finishLoading]);
 
   // Global click listener to detect internal navigation
   useEffect(() => {
@@ -46,35 +74,7 @@ export function AppProgressBarProvider({ children }: { children: React.ReactNode
 
     window.addEventListener("click", handleAnchorClick);
     return () => window.removeEventListener("click", handleAnchorClick);
-  }, []);
-
-  const startLoading = () => {
-    if (timerRef.current) clearInterval(timerRef.current);
-    if (isMounted.current) {
-        setLoading(true);
-        setProgress(10);
-    }
-
-    timerRef.current = setInterval(() => {
-      setProgress(prev => {
-        if (prev >= 90) return 90; // Stall at 90%
-        return prev + (90 - prev) * 0.1; // Slow down as it approaches 90
-      });
-    }, 200);
-  };
-
-  const finishLoading = () => {
-    if (timerRef.current) clearInterval(timerRef.current);
-    if (isMounted.current) {
-        setProgress(100);
-        setTimeout(() => {
-          if (isMounted.current) {
-            setLoading(false);
-            setProgress(0);
-          }
-        }, 400);
-    }
-  };
+  }, [startLoading]);
 
   return (
     <>

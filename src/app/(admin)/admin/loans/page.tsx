@@ -94,7 +94,7 @@ export default async function AdminLoansPage() {
                    </div>
                    {loan.notes && (
                      <div className="p-3 bg-gray-50 dark:bg-black/50 rounded-xl border border-dashed border-gray-200 dark:border-white/5 text-[11px]  text-gray-500">
-                       "{loan.notes}"
+                       &quot;{loan.notes}&quot;
                      </div>
                    )}
                 </div>
