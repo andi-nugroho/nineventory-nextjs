@@ -7,10 +7,11 @@ import { cn } from "@/lib/utils";
 export default async function InventoryPage({
   searchParams,
 }: {
-  searchParams: { search?: string; category?: string };
+  searchParams: Promise<{ search?: string; category?: string }>;
 }) {
-  const search = searchParams.search || "";
-  const category = searchParams.category || "";
+  const params = await searchParams;
+  const search = params.search || "";
+  const category = params.category || "";
 
   const items = await prisma.inventory.findMany({
     where: {

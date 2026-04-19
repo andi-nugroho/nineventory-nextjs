@@ -9,7 +9,13 @@ export function AppProgressBarProvider({ children }: { children: React.ReactNode
   const searchParams = useSearchParams();
   const [loading, setLoading] = useState(false);
   const [progress, setProgress] = useState(0);
+  const isMounted = useRef(false);
   const timerRef = useRef<NodeJS.Timeout | null>(null);
+
+  useEffect(() => {
+    isMounted.current = true;
+    return () => { isMounted.current = false; };
+  }, []);
 
   // Stop loading when pathname or params change
   useEffect(() => {
@@ -44,8 +50,10 @@ export function AppProgressBarProvider({ children }: { children: React.ReactNode
 
   const startLoading = () => {
     if (timerRef.current) clearInterval(timerRef.current);
-    setLoading(true);
-    setProgress(10);
+    if (isMounted.current) {
+        setLoading(true);
+        setProgress(10);
+    }
 
     timerRef.current = setInterval(() => {
       setProgress(prev => {
@@ -57,11 +65,15 @@ export function AppProgressBarProvider({ children }: { children: React.ReactNode
 
   const finishLoading = () => {
     if (timerRef.current) clearInterval(timerRef.current);
-    setProgress(100);
-    setTimeout(() => {
-      setLoading(false);
-      setProgress(0);
-    }, 400);
+    if (isMounted.current) {
+        setProgress(100);
+        setTimeout(() => {
+          if (isMounted.current) {
+            setLoading(false);
+            setProgress(0);
+          }
+        }, 400);
+    }
   };
 
   return (

@@ -2,14 +2,14 @@
 
 Berikut adalah daftar akun yang tersedia di sistem NINEVENTORY hasil migrasi ke Next.js & PostgreSQL.
 
-## 🔑 Akun Administrator
+## Akun Administrator
 Gunakan akun ini untuk mengelola inventaris, menyetujui peminjaman, dan melihat laporan.
 
 | Role | Email | Password | Username |
 |------|-------|----------|----------|
 | **Admin** | `admin@nineventory.com` | `admin123` | `admin` |
 
-## 👤 Akun Operative (User)
+## Akun Operative (User)
 Gunakan akun ini untuk simulasi pengajuan peminjaman barang.
 
 | Nama | Email | Password | Username |

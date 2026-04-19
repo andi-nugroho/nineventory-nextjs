@@ -31,23 +31,21 @@ export async function POST(req: Request) {
       .map((l) => `Loan ${l.id} status ${l.status}: ${l.loanDetails.map((d) => d.inventory.name).join(", ")}`)
       .join("\n");
 
+    // Only send low stock context to speed up processing
+    const lowStockItems = inventory.filter(i => i.stock <= i.lowStockThreshold);
+
     const result = streamText({
-      model: cohere("command-r-plus"),
-      system: `Kamu adalah asisten AI untuk sistem manajemen inventaris NINEVENTORY.
-Tugasmu membantu pengguna memahami stok barang, riwayat peminjaman, dan memberikan rekomendasi.
-Jika barang yang diminta stoknya habis, rekomendasikan barang sejenis yang tersedia.
-
-Data inventaris saat ini:
-${inventoryContext}
-
-Riwayat peminjaman pengguna (5 terbaru):
-${loanContext}
-
-Jawab selalu dalam Bahasa Indonesia yang ramah, jelas, dan profesional.`,
+      model: cohere("command-r-08-2024"),
+      system: `Kamu adalah asisten AI intelijen NINEVENTORY.
+Jawab dengan "satset" (singkat, padat, profesional).
+Gunakan data ini:
+- Stok Rendah: ${lowStockItems.map(i => `${i.name} (${i.stock})`).join(", ")}
+- Pinjaman Terakhirmu: ${loanContext}
+- Total Katalog: ${inventory.length} items.`,
       messages: await convertToModelMessages(messages),
     });
 
-    return result.toUIMessageStreamResponse();
+    return result.toTextStreamResponse();
   } catch (error) {
     console.error("Chat API Error:", error);
     return new Response(JSON.stringify({ error: "Internal Server Error" }), { 

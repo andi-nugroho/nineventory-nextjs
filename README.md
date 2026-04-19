@@ -7,9 +7,9 @@ Premium, high-performance office equipment loan management system built for spee
 <br />
 A complete ecosystem for tracking equipment, managing loan requests, and analyzing utilization with a pitch-black premium aesthetic.
 
-[![Build Status](https://img.shields.io/github/actions/workflow/status/andi-nugroho/nineventory-nextjs/ci.yml?style=for-the-badge&logo=github)](https://github.com/andi-nugroho/nineventory-nextjs)
-[![Next.js](https://img.shields.io/badge/Next.js_16-black?style=for-the-badge&logo=next.js)](https://nextjs.org)
-[![Tailwind v4](https://img.shields.io/badge/Tailwind_CSS_v4-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white)](https://tailwindcss.com)
+[![Build Status](https://img.shields.io/github/actions/workflow/status/andi-nugroho/nineventory-nextjs/ci.yml?style=for-the-badge&logo=github&color=FF6626)](https://github.com/andi-nugroho/nineventory-nextjs)
+[![Next.js 16](https://img.shields.io/badge/Next.js_16-000000?style=for-the-badge&logo=nextdotjs&logoColor=white)](https://nextjs.org)
+[![Tailwind v4](https://img.shields.io/badge/Tailwind_CSS_v4-38B2AC?style=for-the-badge&logo=tailwindcss&logoColor=white)](https://tailwindcss.com)
 
 </div>
 

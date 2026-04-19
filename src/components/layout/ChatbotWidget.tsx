@@ -16,33 +16,48 @@ import ReactMarkdown from "react-markdown";
 
 export function ChatbotWidget() {
   const [isOpen, setIsOpen] = useState(false);
-  const [input, setInput] = useState("");
+  const [mounted, setMounted] = useState(false);
   const scrollRef = useRef<HTMLDivElement>(null);
+  const submitButtonRef = useRef<HTMLButtonElement>(null);
+  const [input, setInput] = useState("");
+  
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  // Menyesuaikan dengan pola khusus yang ada di src/app/(dashboard)/chatbot/page.tsx
   const chat = useChat({ api: "/api/chat" } as any) as any;
-  const { messages = [], sendMessage, isLoading } = chat;
-
-  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    setInput(e.target.value);
-  };
-
-  const handleSubmit = async (e?: React.FormEvent) => {
-    e?.preventDefault();
-    if (!input.trim() || isLoading) return;
-    
-    const currentInput = input;
-    setInput("");
-    try {
-        await sendMessage({ text: currentInput });
-    } catch (err) {
-        console.error("Chat error:", err);
-    }
-  };
+  const { messages = [], sendMessage, isLoading, error } = chat;
 
   useEffect(() => {
     if (scrollRef.current) {
         scrollRef.current.scrollTop = scrollRef.current.scrollHeight;
     }
   }, [messages, isLoading]);
+
+  if (!mounted) return null;
+
+  const handleSuggestionClick = async (text: string) => {
+    if (isLoading) return;
+    try {
+        await sendMessage({ text });
+    } catch (err) {
+        console.error("Communication error:", err);
+    }
+  };
+
+  const handleManualSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!input.trim() || isLoading) return;
+    
+    const text = input;
+    setInput("");
+    try {
+        await sendMessage({ text });
+    } catch (err) {
+        console.error("Manual send error:", err);
+    }
+  };
 
   const suggestions = [
     "📦 Bagaimana cara meminjam barang?",
@@ -52,161 +67,126 @@ export function ChatbotWidget() {
   ];
 
   return (
-    <div className="fixed bottom-6 right-6 z-50">
-      {/* Floating Button */}
-      <button
-        onClick={() => setIsOpen(!isOpen)}
-        className={cn(
-          "relative w-16 h-16 rounded-full flex items-center justify-center transition-all duration-500 transform shadow-2xl overflow-hidden",
-          isOpen ? "rotate-90" : "rotate-0",
-          "bg-gradient-to-br from-orange-500 to-red-600 border-2 border-white/20"
-        )}
-        style={{ 
-            boxShadow: "0 0 20px rgba(255,102,38,0.7), 0 0 40px rgba(239,68,68,0.5)"
-        }}
-      >
-        <div className="absolute inset-0 bg-white/20 opacity-30 animate-pulse" />
-        <div className="relative z-10">
-          <AnimatePresence mode="wait">
-            {isOpen ? (
-              <motion.div key="x" initial={{ scale: 0 }} animate={{ scale: 1 }} exit={{ scale: 0 }}>
-                <X className="w-8 h-8 text-white" />
-              </motion.div>
-            ) : (
-              <motion.div key="spark" initial={{ scale: 0 }} animate={{ scale: 1 }} exit={{ scale: 0 }}>
-                <Sparkles className="w-8 h-8 text-white" />
-              </motion.div>
-            )}
-          </AnimatePresence>
-        </div>
-      </button>
+    <>
+      {/* Floating Trigger */}
+      <div className="fixed bottom-6 right-6 z-[9999]">
+        <button
+          onClick={() => setIsOpen(!isOpen)}
+          className={cn(
+            "w-16 h-16 rounded-full flex items-center justify-center transition-all duration-500 shadow-2xl",
+            isOpen ? "rotate-90 bg-zinc-800" : "bg-gradient-to-br from-orange-500 to-red-600 shadow-orange-500/50"
+          )}
+        >
+          {isOpen ? <X className="w-8 h-8 text-white" /> : <Sparkles className="w-8 h-8 text-white" />}
+        </button>
+      </div>
 
-      {/* Chat Window */}
       <AnimatePresence>
         {isOpen && (
           <motion.div
-            initial={{ opacity: 0, scale: 0.8, y: 20 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.8, y: 20 }}
-            className="absolute bottom-20 right-0 w-[400px] sm:w-[500px] origin-bottom-right"
+            initial={{ opacity: 0, y: 20, scale: 0.95 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: 20, scale: 0.95 }}
+            className="fixed bottom-24 right-6 w-[400px] sm:w-[450px] z-[9998] pointer-events-auto"
           >
-            <div className="flex flex-col rounded-3xl bg-zinc-900 border border-zinc-500/30 shadow-2xl backdrop-blur-3xl overflow-hidden">
-              {/* Header */}
-              <div className="px-6 pt-6 pb-4 flex items-center justify-between bg-zinc-800/50 border-b border-white/5">
+            <div className="flex flex-col h-[600px] rounded-3xl bg-zinc-950 border border-white/10 shadow-2xl overflow-hidden ring-1 ring-white/5">
+              {/* Terminal Header */}
+              <div className="p-5 flex items-center justify-between bg-zinc-900/50 border-b border-white/5">
                 <div className="flex items-center gap-2">
                     <div className="w-2 h-2 rounded-full bg-green-500 animate-pulse" />
-                    <span className="text-xs font-bold text-zinc-400 uppercase tracking-widest">A.I. Operative</span>
+                    <span className="text-[10px] font-black text-zinc-400 uppercase tracking-widest">NINE AI / OPERATIVE SYSTEM</span>
                 </div>
-                <div className="flex items-center gap-2">
-                    <span className="px-2 py-1 text-[10px] font-black bg-orange-500/10 text-orange-400 border border-orange-500/20 rounded-lg">NINEVENTORY</span>
-                    <button onClick={() => setIsOpen(false)} className="hover:bg-zinc-700 p-1.5 rounded-lg transition-colors">
-                        <ChevronDown className="w-4 h-4 text-zinc-400" />
-                    </button>
-                </div>
+                <button onClick={() => setIsOpen(false)} className="text-zinc-500 hover:text-white">
+                    <ChevronDown className="w-5 h-5" />
+                </button>
               </div>
 
-              {/* Messages Area */}
-              <div 
-                ref={scrollRef}
-                className="p-6 h-[400px] overflow-y-auto space-y-6 scrollbar-thin scrollbar-thumb-zinc-700 scrollbar-track-transparent bg-zinc-900/50"
-              >
-                {/* Welcome Message */}
-                <div className="flex gap-3">
-                    <div className="w-8 h-8 rounded-full bg-gradient-to-br from-orange-500 to-red-600 flex items-center justify-center flex-shrink-0">
-                        <Bot className="w-5 h-5 text-white" />
-                    </div>
-                    <div className="bg-zinc-800/80 p-4 rounded-2xl rounded-tl-none border border-white/5 shadow-lg max-w-[85%]">
-                        <p className="text-sm text-zinc-100 leading-relaxed">
-                            Halo! Saya asisten intelijen NINEVENTORY. Bagaimana saya bisa membantu manajemen aset Anda hari ini? ⚡
-                        </p>
-                    </div>
-                </div>
-
+              {/* Data Stream Area */}
+              <div ref={scrollRef} className="flex-1 overflow-y-auto p-6 space-y-6 bg-zinc-950/50 scroll-smooth">
+                {/* Greeting (If empty) */}
                 {messages.length === 0 && (
-                  <div className="space-y-3 pt-4">
-                    <p className="text-[10px] font-black text-zinc-500 uppercase tracking-widest px-2">Common Protocols</p>
-                    <div className="grid grid-cols-1 gap-2">
-                        {suggestions.map((s, i) => (
-                           <button 
-                             key={i}
-                             onClick={() => {
-                                setInput(s);
-                             }}
-                             className="text-left p-3 rounded-xl bg-zinc-800/40 border border-white/5 text-xs text-zinc-300 hover:bg-zinc-800 hover:border-orange-500/50 transition-all font-medium"
-                           >
-                             {s}
-                           </button>
-                        ))}
-                    </div>
-                  </div>
+                   <div className="flex gap-3">
+                      <div className="w-8 h-8 rounded-xl bg-orange-600 flex items-center justify-center flex-shrink-0 shadow-lg">
+                          <Bot className="w-5 h-5 text-white" />
+                      </div>
+                      <div className="p-4 rounded-2xl bg-zinc-900 border border-white/5 text-zinc-100 text-sm leading-relaxed rounded-tl-none">
+                          Halo Operative! Saya asisten intelijen NINEVENTORY. Bagaimana saya bisa membantu Anda hari ini? ⚡
+                      </div>
+                   </div>
                 )}
 
                 {messages.map((m: any) => (
-                  <div 
-                    key={m.id} 
-                    className={cn(
-                        "flex gap-3",
-                        m.role === "user" ? "justify-end" : "justify-start"
-                    )}
-                  >
-                    {m.role !== "user" && (
-                        <div className="w-8 h-8 rounded-full bg-gradient-to-br from-orange-500 to-red-600 flex items-center justify-center flex-shrink-0">
-                            <Bot className="w-5 h-5 text-white" />
-                        </div>
-                    )}
+                  <div key={m.id} className={cn("flex gap-3", m.role === "user" ? "flex-row-reverse" : "")}>
                     <div className={cn(
-                        "p-4 rounded-2xl border shadow-lg max-w-[85%] text-sm leading-relaxed",
-                        m.role === "user" 
-                            ? "bg-orange-600 border-orange-500 text-white rounded-tr-none" 
-                            : "bg-zinc-800/80 border-white/5 text-zinc-100 rounded-tl-none"
+                        "w-8 h-8 rounded-xl flex items-center justify-center flex-shrink-0 shadow-lg",
+                        m.role === "user" ? "bg-zinc-800" : "bg-orange-600"
                     )}>
-                        <div className="prose prose-invert prose-sm">
+                        {m.role === "user" ? <User className="w-5 h-5 text-white" /> : <Bot className="w-5 h-5 text-white" />}
+                    </div>
+                    <div className={cn(
+                        "p-4 rounded-2xl border text-sm max-w-[85%] leading-relaxed shadow-sm",
+                        m.role === "user" 
+                            ? "bg-zinc-800 border-white/5 text-white rounded-tr-none" 
+                            : "bg-zinc-900 border-white/5 text-zinc-100 rounded-tl-none"
+                    )}>
+                        <div className="prose prose-invert prose-sm prose-orange">
                             {m.parts?.map((part: any, i: number) => 
-                                part.type === "text" ? (
-                                    <ReactMarkdown key={i}>{part.text}</ReactMarkdown>
-                                ) : null
+                              part.type === "text" ? (
+                                <ReactMarkdown key={i}>{part.text}</ReactMarkdown>
+                              ) : null
                             )}
+                            {/* Fallback untuk content jika parts tidak ada */}
+                            {!m.parts && <ReactMarkdown>{m.content}</ReactMarkdown>}
                         </div>
                     </div>
-                    {m.role === "user" && (
-                        <div className="w-8 h-8 rounded-full bg-zinc-700 flex items-center justify-center flex-shrink-0">
-                            <User className="w-5 h-5 text-white" />
-                        </div>
-                    )}
                   </div>
                 ))}
+                
+                {messages.length === 0 && !isLoading && (
+                   <div className="space-y-3 pt-2">
+                      <p className="text-[10px] font-black text-zinc-600 uppercase tracking-widest px-1">Common Protocols</p>
+                      {suggestions.map((s, i) => (
+                         <button 
+                           key={i}
+                           onClick={() => handleSuggestionClick(s)}
+                           className="w-full text-left p-4 rounded-2xl bg-zinc-900/50 border border-white/5 text-xs text-zinc-300 hover:bg-orange-600/10 hover:border-orange-500 transition-all font-medium group"
+                         >
+                            <span className="group-hover:text-orange-400 transition-colors">{s}</span>
+                         </button>
+                      ))}
+                   </div>
+                )}
 
                 {isLoading && (
-                   <div className="flex gap-3">
-                        <div className="w-8 h-8 rounded-full bg-gradient-to-br from-orange-500 to-red-600 flex items-center justify-center flex-shrink-0">
-                            <Bot className="w-5 h-5 text-white" />
-                        </div>
-                        <div className="bg-zinc-800/80 p-4 rounded-2xl rounded-tl-none border border-white/5">
-                            <div className="flex gap-1.5">
-                                <span className="w-1.5 h-1.5 bg-zinc-500 rounded-full animate-bounce [animation-delay:-0.3s]" />
-                                <span className="w-1.5 h-1.5 bg-zinc-500 rounded-full animate-bounce [animation-delay:-0.15s]" />
-                                <span className="w-1.5 h-1.5 bg-zinc-500 rounded-full animate-bounce" />
-                            </div>
-                        </div>
+                   <div className="flex gap-2 p-4 bg-zinc-900/50 rounded-2xl w-fit border border-white/5 animate-pulse">
+                      <span className="w-1.5 h-1.5 bg-orange-500 rounded-full animate-bounce" />
+                      <span className="w-1.5 h-1.5 bg-orange-500 rounded-full animate-bounce [animation-delay:0.2s]" />
+                      <span className="w-1.5 h-1.5 bg-orange-500 rounded-full animate-bounce [animation-delay:0.4s]" />
+                   </div>
+                )}
+
+                {error && (
+                   <div className="p-4 bg-red-500/10 border border-red-500/20 rounded-2xl text-center">
+                      <p className="text-[10px] text-red-500 font-black uppercase tracking-widest">
+                        Protocol Sync Failed: {error.message || error}
+                      </p>
                    </div>
                 )}
               </div>
 
-              {/* Input Area */}
-              <form 
-                onSubmit={handleSubmit}
-                className="p-4 bg-zinc-800/80 border-t border-white/5 flex gap-3 items-center"
-              >
+              {/* Secure Input Area */}
+              <form onSubmit={handleManualSubmit} className="p-4 bg-zinc-900 border-t border-white/5 flex gap-2">
                 <input 
                   value={input}
-                  onChange={handleInputChange}
-                  placeholder="Tanya apapun tentang inventaris..."
-                  className="flex-1 bg-zinc-900/50 border border-white/10 rounded-xl px-4 py-3 text-sm text-zinc-100 placeholder:text-zinc-500 focus:outline-none focus:border-orange-500 focus:ring-4 focus:ring-orange-500/10 transition-all"
+                  onChange={(e) => setInput(e.target.value)}
+                  placeholder="Ask intelligence protocol..."
+                  className="flex-1 bg-zinc-950 border border-white/10 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-orange-500 transition-all placeholder:text-zinc-600"
                 />
                 <button 
-                  type="submit"
+                  ref={submitButtonRef}
+                  type="submit" 
                   disabled={!input.trim() || isLoading}
-                  className="w-11 h-11 bg-orange-600 hover:bg-orange-500 disabled:opacity-50 disabled:cursor-not-allowed rounded-xl flex items-center justify-center transition-all text-white shadow-lg"
+                  className="w-12 h-12 bg-orange-600 hover:bg-orange-500 disabled:opacity-50 rounded-xl flex items-center justify-center transition-all text-white shadow-lg shadow-orange-600/20"
                 >
                   <Send className="w-5 h-5" />
                 </button>
@@ -215,6 +195,6 @@ export function ChatbotWidget() {
           </motion.div>
         )}
       </AnimatePresence>
-    </div>
+    </>
   );
 }

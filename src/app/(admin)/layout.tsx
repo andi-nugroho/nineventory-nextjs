@@ -2,13 +2,20 @@ import { Sidebar } from "@/components/layout/Sidebar";
 import { Header } from "@/components/layout/Header";
 import { auth } from "@/auth";
 
+import { redirect } from "next/navigation";
+
 export default async function AdminLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
   const session = await auth();
-  const role = session?.user?.role || "ADMIN";
+  
+  if (!session || session.user.role !== "ADMIN") {
+    redirect("/unauthorized");
+  }
+
+  const role = session.user.role;
 
   return (
     <div className="flex h-screen bg-gray-50 dark:bg-gray-950 overflow-hidden">

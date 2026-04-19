@@ -10,7 +10,12 @@ export default async function DashboardLayout({
   children: React.ReactNode;
 }) {
   const session = await auth();
-  const role = session?.user?.role || "USER";
+  
+  if (!session) {
+    redirect("/login");
+  }
+
+  const role = session.user.role || "USER";
 
   return (
     <div className="flex min-h-screen bg-gray-50 dark:bg-gray-950 transition-colors duration-300">
@@ -25,4 +30,3 @@ export default async function DashboardLayout({
     </div>
   );
 }
-
